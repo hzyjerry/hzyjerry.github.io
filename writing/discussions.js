@@ -8,7 +8,6 @@
   const api = 'https://api.github.com/repos/' + repo + '/issues';
   const list = forum.querySelector('#forum-threads');
   if (!list) return;
-  const intro = forum.querySelector('.forum-intro');
   const count = forum.querySelector('#forum-count');
   const refresh = forum.querySelector('.forum-refresh');
   const sort = forum.querySelector('select');
@@ -155,7 +154,6 @@
   function render() {
     const n = topics.length;
     count.textContent = n ? n + (limited ? '+' : '') + (n === 1 && !limited ? ' thread' : ' threads') : 'No threads yet';
-    intro.hidden = n > 0;
     sort.hidden = n < 2;
     list.replaceChildren(...topics.map(makeThread));
   }

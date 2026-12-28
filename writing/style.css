@@ -231,15 +231,11 @@ header .subtitle{font:italic 22px/1.38 Georgia,"Iowan Old Style","Times New Roma
 #discussion .forum-heading h2{font-size:23px;line-height:1.25;letter-spacing:-.025em;margin:0}
 .forum-x,.forum-all,.forum-actions,.forum-tools{font-size:13px;line-height:1.45;color:var(--subtle)}
 .forum-x,.forum-all{padding-block:7px;white-space:nowrap}
-.forum-intro,.forum-entry{display:grid;grid-template-columns:34px minmax(0,1fr);gap:13px}
-.forum-intro{margin:0 0 17px;position:relative}
-.forum-intro:after{content:"";position:absolute;left:16px;top:42px;bottom:-17px;width:1px;background:var(--hairline)}
-.forum-intro>img{width:32px;height:34px;justify-self:center}
+.forum-entry{display:grid;grid-template-columns:34px minmax(0,1fr);gap:13px}
 .forum-byline{flex-wrap:wrap;gap:4px 9px;font-size:13px;color:var(--subtle);line-height:1.55}
 .forum-byline strong,.forum-byline .forum-handle{color:var(--fg);font-size:14px;font-weight:620;overflow-wrap:anywhere}
 .forum-author{font-size:11.5px;line-height:1.55;font-weight:550;color:#944307;background:#fff0df;padding:0 6px;border-radius:4px}
-.forum-intro .forum-byline a{border-left:1px solid var(--border);padding-left:10px;line-height:1.1}
-.forum-intro p,.forum-entry p{font-size:15px;line-height:1.58;margin:5px 0 0;overflow-wrap:anywhere}
+.forum-entry p{font-size:15px;line-height:1.58;margin:5px 0 0;overflow-wrap:anywhere}
 .forum-compose{border:1px solid #d3d2cb;border-radius:11px;background:var(--paper);overflow:hidden;transition:border-color .15s}
 .forum-compose:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px #e7791317}
 .forum-compose input,.forum-compose textarea{display:block;width:100%;border:0;background:transparent;border-radius:0;color:var(--fg);padding-inline:17px;line-height:1.48}
@@ -282,7 +278,7 @@ header .subtitle{font:italic 22px/1.38 Georgia,"Iowan Old Style","Times New Roma
 .forum-compose .forum-notice{margin:0;padding:12px 16px}
 .forum-notice button,.forum-notice a{color:var(--accent)}
 @media(max-width:560px){
-  .forum-entry,.forum-intro{column-gap:10px}
+  .forum-entry{column-gap:10px}
   .forum-compose textarea{font-size:16px}
   .forum-compose input,.forum-compose textarea{padding-inline:13px}
   .forum-compose-foot{padding:8px 9px 8px 12px;gap:6px}
