@@ -1,0 +1,83 @@
+/* Camera panel adapted from the Pi viewer. The saved mosaic has two row heights. */
+.saved-panel {
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 0 12px 12px;
+  background: #14161a;
+  color: #e8eaee;
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+.saved-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 42px;
+}
+.saved-heading b { font-size: 15px; font-weight: 600 }
+.saved-heading span { color: #aab1bd; font-size: 13px }
+.saved-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px }
+.saved-tile {
+  display: block;
+  position: relative;
+  width: 100%;
+  background: #0b0c0e;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  text-align: left;
+}
+button.saved-tile { cursor: zoom-in }
+button.saved-tile:focus-visible { outline: 2px solid #b0ead9; outline-offset: 2px }
+.saved-frame {
+  display: block;
+  width: 100%;
+  background: url("study/four-1177.jpg") no-repeat;
+  background-size: 200% auto;
+  aspect-ratio: 4 / 3;
+}
+.saved-t1, .saved-t2 { aspect-ratio: 16 / 9; transform: rotate(180deg) }
+.saved-t1 { background-position: left top }
+.saved-t2 { background-position: right top }
+.saved-left { background-position: left bottom; filter: brightness(1.65) saturate(1.1) }
+.saved-right { background-position: right bottom }
+.saved-label {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 16px 9px 6px;
+  background: linear-gradient(transparent, #06090ed9);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-shadow: 0 1px 3px black;
+}
+
+.saved-zoom {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  width: min(94vw, 116vh, 850px);
+  width: min(94vw, 116dvh, 850px);
+}
+.saved-zoom::backdrop { background: #08090be8 }
+.saved-zoom button { cursor: zoom-out }
+.saved-zoom .saved-label { font-size: 15px; padding: 22px 12px 10px }
+.saved-close { position: absolute; top: 10px; right: 10px; color: white; font: 23px/30px system-ui; text-align: center; width: 30px; background: #06090eb0; border-radius: 50% }
+@media (max-width: 470px) {
+  .saved-grid { gap: 4px }
+  .saved-panel { padding: 0 8px 8px }
+  .saved-heading { min-height: 39px }
+  .saved-label { font-size: 11px; padding: 13px 6px 4px }
+}
+@supports not selector(:popover-open) {
+  .saved-zoom, .saved-heading span { display: none }
+  button.saved-tile { cursor: default; pointer-events: none }
+}
+@media print {
+  .saved-panel { print-color-adjust: exact; -webkit-print-color-adjust: exact }
+  .saved-zoom, .saved-heading span { display: none }
+}

@@ -1,0 +1,92 @@
+/* At article width the drawing and the film have the same physical height. */
+.sequence-view,.compare-paths,.motion-pair,.observation-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:14px}
+.sequence-view{gap:10px}
+.sequence-view video{aspect-ratio:1/1;background:#ecebe7}
+.mechanics{display:block;width:100%;height:auto;overflow:visible;font:500 15px/1.1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"PingFang SC",sans-serif}
+.mechanics text{fill:#3e3f3d;font-size:15px}
+.mechanics .claw,.sketch .finger{fill:none;stroke:#484a48;stroke-linecap:round;stroke-linejoin:round}
+.mechanics .holder rect{fill:#fbfbfa;stroke:#dadad6;stroke-width:1}
+.mechanics .transition>path{stroke:#a3a39e;fill:none;stroke-width:1.65}
+.mechanics .edge-label{font-size:14.5px;stroke:#fff;stroke-width:8px;stroke-linejoin:round;paint-order:stroke;fill:#61625f}
+.mechanics .lit>path{stroke:#d55c07;stroke-width:2.5}
+.mechanics .lit .edge-label,.mechanics .lit .state-label{fill:#a44405;font-weight:600}
+.mechanics .holder.lit rect{stroke:#de701e;fill:#fffbf5;stroke-width:1.8}
+.mechanics .loop-counter{font-size:13.5px;fill:#787873;font-variant-numeric:tabular-nums}
+.mechanics .motion-verb{font-size:15.5px;fill:#575753}
+.small-study{text-align:center}
+.small-study span{display:block;font-size:13.5px;font-weight:550;line-height:1.3;margin-bottom:9px}
+.compare-paths{border-block:1px solid #e4e4df;padding:17px 0 15px}
+.compare-paths .small-study+.small-study{border-left:1px solid #e4e4df}
+.motion-pair,.observation-pair{gap:8px;align-items:start}
+.motion-pair>div,.observation-pair>div{min-width:0}
+.motion-pair span,.observation-pair span{display:block;text-align:center;font-size:13px;line-height:1.4;margin-top:6px;color:#686864}
+.observation-pair video{aspect-ratio:4/3;object-fit:cover;max-height:none}
+.observation-pair.failed video{aspect-ratio:4/3;object-fit:contain;background:#080a08}
+.observation-pair.alignments .clip:last-child video{object-position:48% 50%}
+.filter-bank{position:absolute;pointer-events:none;width:0;height:0;overflow:hidden}
+.neutral{filter:url(#paper-floor);background:#f7f7f6}
+@supports not (filter: url(#paper-floor)){.neutral{filter:grayscale(1)}}
+.wrist-crop,.preview-box{position:relative;aspect-ratio:4/3;overflow:hidden;background:#f4f4f2;cursor:pointer}
+.wrist-crop{background:#161815}
+.wrist-crop video{position:absolute;max-height:none;max-width:none;height:auto}
+.wrist-crop .actual,.wrist-crop .verify{width:163.333333%;right:0;top:50%;transform:translateY(-50%)}
+/* The final check is the upper-left 452 × 310 view in a 1176 × 624 film. */
+.wrist-crop .verify.fixed{width:284.516129%;left:-4.677419%;right:auto;top:0;transform:none}
+.wrist-crop .cell{width:300%}
+.composer video[hidden]{display:none}
+.preview-box .neutral{width:100%;height:100%;aspect-ratio:4/3}
+.sketch{display:none;width:100%;background:#f6f6f3}
+.sketch .finger{stroke-width:11}
+.sketch .gesture{fill:none;stroke:#c55709;stroke-width:3;stroke-linecap:round}
+.composer{margin:1.5em 0 1.8em}
+.composer .transport{margin:5px 0 12px}
+.composer .transport output{font-size:13px;min-width:48px}
+.composer .transport button{font-size:15px}
+.composer .puzzle{
+ display:flex;align-items:stretch;flex-wrap:wrap;gap:4px 0;margin:0;
+ padding-inline:1px 11px;isolation:isolate
+}
+.puzzle button{
+ position:relative;background:#edede9;flex:1 0 17%;height:44px;min-width:62px;
+ padding:0 4px 0 13px;line-height:1.25;font-size:14px;color:#393937;
+ font-weight:500;cursor:pointer;user-select:none;white-space:nowrap;
+ box-shadow:inset 2px 0 white;border-radius:4px;
+}
+.puzzle button:before,.puzzle button:after{content:"";position:absolute;top:50%;transform:translateY(-50%);border-radius:50%}
+.puzzle button:before{background:#fff;left:-9px;width:18px;height:18px}
+.puzzle button:after{width:14px;height:14px;right:-7px;z-index:2;background:inherit}
+.puzzle button:first-child:before{display:none}
+.puzzle button:last-child:after{display:none}
+.puzzle button:first-child{padding-left:5px}
+.puzzle button:only-child{flex-grow:0;min-width:90px}
+.puzzle button:hover,.puzzle button:focus-visible{color:#a34200;background:#ffead7}
+.puzzle button[aria-current="step"]{color:#fff;background:#be5209}
+.sequences{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #dcdcd8;margin-bottom:11px}
+.sequences button{display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 1px 10px;margin-bottom:-1px;font-size:14px;line-height:1.25;font-weight:500;color:#595955;border-bottom:2px solid transparent}
+.sequences .mechanics{width:48px;flex:none}
+.sequences button[aria-pressed=true]{color:#9a3d02;border-color:#df6711}
+.sequences button:hover{color:var(--accent);background:#fcf8f2}
+.sequences button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.composer .code-label{margin-top:12px;font-size:13px;color:#676762}
+body[data-post^="cube"] .move-note{font-size:14.5px;line-height:1.5;margin:10px 0 0;min-height:1.5em}
+body[data-post^="cube"] .composer .live-code{margin:6px 0 0;padding-block:11px;line-height:1.48}
+.composer .live-code code{background:transparent;color:#464641}
+.live-code span.current{background:#ffe6ce;color:#943d02;box-shadow:-2px 0 #d9610a,5px 0 #ffe6ce}
+@media(max-width:570px){
+ .sequence-view,.compare-paths{grid-template-columns:1fr;gap:9px;justify-items:center}
+ .sequence-view video{width:min(100%,340px)}
+ .sequence-view svg{max-width:295px}
+ .compare-paths .small-study{width:100%;max-width:325px}
+ .compare-paths .small-study+.small-study{border-left:0;border-top:1px solid #e4e4df;padding-top:14px}
+ .motion-pair,.observation-pair{gap:4px}
+ .motion-pair span,.observation-pair span{font-size:12px}
+ .sequences button{font-size:12px;flex-direction:column;gap:4px;justify-content:flex-start;text-wrap:balance}
+ .sequences .mechanics{width:44px}
+ .puzzle button{font-size:12px;min-width:0;height:40px;padding:0 2px 0 9px}
+ .composer .puzzle{padding:0}
+ .puzzle button:before{width:13px;height:13px;left:-6px}
+ .puzzle button:after{width:9px;height:9px;right:-5px}
+ body[data-post^="cube"] .move-note{min-height:3em}
+ body[data-post^="cube"] .live-code code{font-size:clamp(10px,2.95vw,13px)}
+}
+@media(max-width:370px){.puzzle button{font-size:11px}}

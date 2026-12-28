@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 390" width="520" height="390" role="img" aria-labelledby="t d">
+<title id="t">Two arms, four cameras and two computers</title>
+<desc id="d">The Mac mini exchanges plans and observations with the Raspberry Pi 5 over Wi-Fi. The Pi is connected to four cameras and both robot arms.</desc>
+<defs>
+ <g id="camera" stroke="#464646" stroke-width="2.6" fill="#f4f4f3">
+  <rect x="-18" y="-11" width="36" height="23" rx="5"/><circle r="7" fill="white"/><circle r="3" fill="#474747"/><path d="M-10 17h20M0 12v4"/><circle cx="12" cy="-5" r="1" stroke="none" fill="#bd5300"/>
+ </g>
+ <g id="arm" stroke="#414141" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-12 22h24M-9 18V12H9V18M0 12L-12-15L13-28L23-11" stroke-width="7"/>
+  <circle r="5" cx="-12" cy="-15" fill="#fff" stroke-width="3"/><circle r="5" cx="13" cy="-28" stroke-width="3" fill="#fff"/>
+  <path d="M18-7l10-6M19-6l4 8M28-12l4 8" stroke-width="3"/>
+ </g>
+</defs>
+<rect width="520" height="390" fill="#fafaf9"/>
+<g font-family="Helvetica Neue, Arial, sans-serif" fill="#252525" text-anchor="middle">
+ <g stroke="#707070" stroke-width="2.2" fill="none">
+  <rect x="60" y="42" width="96" height="59" rx="13" fill="#e7e7e5"/><rect x="60" y="42" width="96" height="49" rx="12" fill="#f5f5f4"/>
+  <path d="M74 96h6m4 0h6m49 0h2" stroke-width="3"/>
+  <rect x="337" y="42" width="104" height="60" rx="6" fill="#dededb"/>
+  <rect x="350" y="49" width="64" height="6" fill="#555"/><rect x="360" y="63" width="26" height="25" rx="2" fill="#888"/>
+  <path d="M397 66h13v17h-13zM421 52h23v16h-23zM421 76h23v16h-23zM343 62h8v29h-8zM377 96h18v7h-18z" fill="#f9f9f9"/>
+ </g>
+ <path d="M176 73h141" stroke="#d96b13" stroke-width="3.5" stroke-dasharray="6 7"/><path d="M185 67l-11 6 11 6m121-12 11 6-11 6" fill="none" stroke="#d96b13" stroke-width="3"/>
+ <text x="247" y="56" font-size="21" fill="#a94d08">Wi-Fi</text>
+ <g font-size="24" font-weight="600"><text x="108" y="137">Mac mini</text><text x="389" y="137">Raspberry Pi 5</text></g>
+ <g font-size="20" fill="#616161"><text x="108" y="165">Plan a move</text><text x="389" y="165">Run the motion</text></g>
+ <path d="M389 181v26H137v44M389 207v44" stroke="#989896" fill="none" stroke-width="2.6"/><circle cx="389" cy="207" r="4.5" fill="#bd5300"/>
+ <use href="#camera" x="62" y="272"/><use href="#camera" x="112" y="272"/><use href="#camera" x="162" y="272"/><use href="#camera" x="212" y="272"/>
+ <use href="#arm" transform="translate(344 277)"/><use href="#arm" transform="translate(434 277) scale(-1 1)"/>
+ <g font-size="24" font-weight="600"><text x="137" y="331">Four cameras</text><text x="389" y="331">Two arms</text></g>
+ <g font-size="20" fill="#616161"><text x="137" y="360">Two fixed, two wrist</text><text x="389" y="360">SO-101</text></g>
+</g></svg>

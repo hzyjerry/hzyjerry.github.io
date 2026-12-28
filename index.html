@@ -10,10 +10,41 @@
     <link rel="stylesheet" href="stylesheets/pygment_trac.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="alternate" type="application/rss+xml" title="Writing by Jerry He" href="writing/feed.xml">
+    <style>
+      .site-links { display:flex; align-items:center; gap:24px; float:right; width:700px; padding:4px 0 29px; font-size:14px; line-height:1.6 }
+      .site-links a { color:var(--body); border:0 }
+      .site-links a[aria-current],.site-links a:hover { color:var(--ink); text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:6px }
+      .site-links a[aria-current] { font-weight:600 }
+      section.main { clear:right }
+      .main .writing-title { display:flex; align-items:baseline; justify-content:space-between; gap:16px }
+      .writing-title a { color:var(--body); font-size:13px; font-weight:400 }
+      .main .recent-post { display:flex; align-items:baseline; gap:14px; margin-top:12px }
+      .recent-post a { font-size:16px; font-weight:550; color:var(--ink) }
+      .recent-post time { font-size:13px; flex:none; color:#606971; font-variant-numeric:tabular-nums }
+      .main .recent-post a:hover,.writing-title a:hover { color:#a34608 }
+      .main :is(#publications,#projects) { scroll-margin-top:24px }
+      @media screen and (min-width:961px) and (max-width:1100px) {
+        .wrapper { max-width:100% }
+        .site-links, section.main { width:calc(100% - 278px) }
+        section.main>section { width:100% }
+      }
+      @media (max-width:960px) {
+        .site-links { float:none; width:auto; padding:0 0 26px; gap:clamp(12px,4vw,25px); font-size:clamp(12.5px,3vw,14px) }
+        .wrapper header .links { top:72px }
+        .main .recent-post { flex-wrap:wrap; gap:3px 14px }
+      }
+    </style>
   </head>
 
   <body>
     <div class="wrapper">
+      <nav class="site-links" aria-label="Main">
+        <a aria-current="page" href="./">Home</a>
+        <a href="writing/">Writing</a>
+        <a href="#publications">Publications</a>
+        <a href="#projects">Projects</a>
+      </nav>
       <header class="clearfix">
         <h4>Jerry (Zhi-Yang) He</h4>
         <p class="byline">Publishing as <b>Jerry Zhi-Yang He</b></p>
@@ -80,8 +111,14 @@
           </p>
         </section>
 
+        <!-- writing:start -->
         <section>
-          <h1>Publications</h1>
+          <h1 class="writing-title">Writing <a href="writing/">All posts →</a></h1>
+          <p class="recent-post"><time datetime="2026-12-27">Dec 27, 2026</time><a href="writing/robotics-at-home/">Doing Robotics at Home, a 2026 Dec Update</a></p>
+        </section>
+        <!-- writing:end -->
+        <section>
+          <h1 id="publications">Publications</h1>
           <p class="hint"><a href="https://scholar.google.com/citations?user=lp8MBNwAAAAJ&hl=en">Full list on Google Scholar</a> &middot; * indicates equal contribution</p>
           <ul class="pubs">
             <li>
@@ -179,7 +216,7 @@
         </section>
 
         <section>
-          <h1>Selected Projects</h1>
+          <h1 id="projects">Selected Projects</h1>
           <ul class="projects">
             <li>
               <a href="http://gibson.vision" class="title">Gibson Environment</a>
@@ -194,7 +231,7 @@
       </section>
 
       <footer>
-        <p><small>Last updated August 20, 2026. Theme adapted from <a href="https://github.com/orderedlist">orderedlist</a>.</small></p>
+        <p><small>Last updated December 27, 2026. Theme adapted from <a href="https://github.com/orderedlist">orderedlist</a>.</small></p>
       </footer>
     </div>
 
