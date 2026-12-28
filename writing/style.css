@@ -219,9 +219,10 @@ header .subtitle{font:italic 22px/1.38 Georgia,"Iowan Old Style","Times New Roma
  .outline strong{font-size:15px;font-weight:600}.mini{display:none}
 }
 @media(max-width:600px){.languages{margin:7px 0 0;display:flex}.meta{font-size:13.5px}}
-.gh-menu{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:15px;margin:0 0 15px}
-.gh-menu a:last-child{color:var(--accent)}
-.gh-issue{border-top:1px solid var(--border);padding:18px 0}.gh-issue>a:first-child{font-weight:600}
+.gh-menu{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;font-size:15px;margin:0 0 12px}
+.gh-menu a:first-child{color:var(--accent);font-weight:600}
+.gh-issue{border-top:1px solid var(--border);padding:18px 0;overflow-wrap:anywhere}.gh-issue>a:first-child{font-weight:600}
+.gh-actions{display:flex;gap:15px;flex-wrap:wrap;font-size:14px;margin-top:12px}
 .gh-issue small{display:block;color:#666;margin:5px 0}.gh-issue p{overflow-wrap:anywhere;white-space:pre-wrap;font-size:15px}
 .gh-reply{border-left:2px solid var(--border);padding:0 0 0 20px;margin:13px 0 0}
 .languages a{scroll-margin-top:410px}
