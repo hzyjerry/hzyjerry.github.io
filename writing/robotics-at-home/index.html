@@ -195,4 +195,26 @@
   </div>
   <div id="forum-threads" aria-label="Reader threads"></div>
   <noscript><p class="quiet">Open the threads on GitHub to read and reply.</p></noscript>
-</section></main><footer><a href="https://hzyjerry.github.io/">Jerry He ↗</a><div><a href="/writing/feed.xml">RSS</a><a href="https://x.com/_herobotics_">X</a><a href="https://github.com/hzyjerry">GitHub</a><a href="#top">Back to top ↑</a></div></footer></div></body></html>
+</section></main><footer><a href="https://hzyjerry.github.io/">Jerry He ↗</a><div><a href="/writing/feed.xml">RSS</a><a href="https://x.com/_herobotics_">X</a><a href="https://github.com/hzyjerry">GitHub</a><a href="#top">Back to top ↑</a></div></footer></div>
+<!-- Statcounter: use the homepage project for the published article only. -->
+<script>
+(() => {
+  if (location.origin !== 'https://hzyjerry.github.io' ||
+      navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+
+  function countView() {
+    if (document.visibilityState !== 'visible') return;
+    document.removeEventListener('visibilitychange', countView);
+    window.sc_project = 11735373;
+    window.sc_invisible = 1;
+    window.sc_security = '37ae2405';
+    const counter = document.createElement('script');
+    counter.async = true;
+    counter.src = 'https://www.statcounter.com/counter/counter.js';
+    document.head.appendChild(counter);
+  }
+  document.addEventListener('visibilitychange', countView);
+  countView();
+})();
+</script>
+</body></html>
