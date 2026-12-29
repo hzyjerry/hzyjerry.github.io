@@ -1,0 +1,37 @@
+name: Notify search engines
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'index.html'
+      - 'writing/index.html'
+      - 'writing/*/index.html'
+      - 'writing/feed.xml'
+permissions:
+  contents: read
+concurrency:
+  group: search-notifications
+  cancel-in-progress: false
+jobs:
+  announce:
+    if: github.repository == 'hzyjerry/hzyjerry.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /index.html
+            /sitemap.xml
+            /*.txt
+            /writing/feed.xml
+            /writing/index.html
+            /writing/*/index.html
+            /.github/scripts/notify.py
+      - name: Check public files and announce only changes
+        env:
+          BASE_SHA: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/notify.py
