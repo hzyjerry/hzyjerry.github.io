@@ -25,7 +25,42 @@
 <meta name="twitter:image:alt" content="Two white robot grippers and a solved 2×2 Rubik’s Cube with yellow, green and orange faces.">
 <link rel="image_src" href="https://hzyjerry.github.io/writing/images/final.jpg">
 <link rel="alternate" type="application/rss+xml" title="Writing by Jerry He" href="/writing/feed.xml"><link rel="icon" href="/writing/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/writing/style.css?v=forum3"><link rel="stylesheet" href="/writing/field.css"><link rel="stylesheet" href="/writing/motion.css"><link rel="stylesheet" href="/writing/pairs.css"><link rel="stylesheet" href="/writing/viewer.css"><link rel="stylesheet" href="/writing/policy.css"><link rel="stylesheet" href="/writing/reading.css">
-<link rel="stylesheet" href="/writing/robotics-at-home/outline.css?v=hierarchy1"><script defer src="/writing/robotics-at-home/edition.js?v=hierarchy1"></script><script defer src="/writing/perception.js"></script><script defer src="/writing/notes.js"></script><script defer src="/writing/sources.js"></script><script defer src="/writing/field.js"></script><script defer src="/writing/motion.js"></script><script defer src="/writing/discussions.js?v=forum3"></script><script defer src="/writing/examples.js"></script></head>
+<link rel="stylesheet" href="/writing/robotics-at-home/outline.css?v=hierarchy1"><script defer src="/writing/robotics-at-home/edition.js?v=hierarchy1"></script><script defer src="/writing/perception.js"></script><script defer src="/writing/notes.js"></script><script defer src="/writing/sources.js"></script><script defer src="/writing/field.js"></script><script defer src="/writing/motion.js"></script><script defer src="/writing/discussions.js?v=forum3"></script><script defer src="/writing/examples.js"></script><style>
+#nudge{scroll-margin-top:86px}
+#examples.demonstrations b{font-weight:400}
+#nudge .nudge-player{display:grid;align-items:center;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+#nudge .nudge-view{position:relative;overflow:hidden;background:#292520;aspect-ratio:4/3;cursor:pointer}
+#nudge .nudge-view video{display:block;width:100%;height:100%;max-height:none;aspect-ratio:4/3;object-fit:contain}
+#nudge .action-ink{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#nudge .ink-letter{stroke:#fff1c2;stroke-width:4.6}
+#nudge .ink-shadow{stroke:#271b15;stroke-width:8;opacity:.9}
+#nudge .ink-line{stroke:#ffcb58;stroke-width:4.6;filter:drop-shadow(0 1px 1px #281706)}
+#nudge .ink-rays{fill:#ffad3f;stroke:#402215;stroke-width:2.2}
+#nudge .ink-dash{fill:#ffe5a0}
+#nudge .ink-star{fill:#fff1b5;stroke:#b96305;stroke-width:1.7}
+#nudge .reach-steps{display:grid;grid-template-rows:1fr auto 1fr auto 1fr auto 1fr;align-self:stretch;justify-self:center;width:84%;max-width:196px}
+#nudge .reach-pose{display:grid;grid-template-columns:46% 1fr;align-items:center;column-gap:10px;box-sizing:border-box;min-height:44px;min-width:0;padding:0 8%;border:1px solid #dadad6;border-radius:6px;background:#fbfbfa;color:#3e3f3d;font-family:inherit;font-size:16px;font-weight:400;line-height:1.25;text-align:left;cursor:pointer}
+#nudge .reach-pose svg{display:block;width:100%;max-height:48px}
+#nudge .reach-mark,#nudge .reach-hand,#nudge .reach-arrow{fill:none;stroke-linejoin:round;stroke-linecap:round}
+#nudge .reach-hand{stroke:#484a48;stroke-width:4}
+#nudge .reach-mark{stroke:#b45510;stroke-width:2.7}
+#nudge .reach-arrow{width:clamp(16px,2.6vw,22px);height:auto;display:block;place-self:center;stroke:#a3a39e;stroke-width:1.7;transform:rotate(90deg);margin:3px 0}
+#nudge .reach-pose:hover{border-color:#dc843f}
+#nudge .reach-pose.lit{color:#a44405;background:#fffbf5;border-color:#de701e;box-shadow:inset 0 0 0 1px #de701e}
+#nudge .reach-arrow:has(+ .reach-pose.lit){stroke:#d55c07;stroke-width:2.4}
+#nudge .transport{gap:7px;margin-top:6px}
+#nudge .transport output{font-size:13px;min-width:47px}
+#nudge .transport :is(input,button):focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+@media(max-width:570px){
+  #nudge .nudge-player{grid-template-columns:1fr;gap:12px}
+  #nudge .reach-steps{grid-template-rows:auto;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;width:100%;max-width:none}
+  #nudge .reach-pose{grid-template-columns:1fr;justify-items:center;gap:4px;padding:7px 1px 6px;font-size:clamp(12px,3.6vw,15px);text-align:center}
+  #nudge .reach-pose svg{width:95%;height:clamp(30px,10.5vw,44px)}
+  #nudge .reach-arrow{width:clamp(12px,4vw,19px);margin:0 2px;transform:none}
+}
+@media(pointer:coarse){#nudge .transport,#nudge .transport input,#nudge .transport button{height:44px}#nudge .transport button{width:40px}}
+</style>
+</head>
 <body id="top" data-post="cube"><div class="frame">
 <nav class="mast" aria-label="Main"><a class="brand" href="https://hzyjerry.github.io/">Jerry He</a><div><a href="/writing/" aria-current="location">Writing</a><a href="https://hzyjerry.github.io/#publications">Publications</a><a href="https://hzyjerry.github.io/#projects">Projects</a></div></nav>
 <main><header id="opening"><h1>Doing Robotics at Home, a 2026 Dec Update</h1><p class="subtitle">I gave a coding agent two robot arms and a 2×2 Rubik’s Cube. In an afternoon it did what used to take me days in grad school.</p><div class="meta"><time datetime="2026-12-27">December 27, 2026</time><span class="estimate">10 min read</span><a href="https://hzyjerry.github.io/">Jerry He</a></div></header><button class="rail-toggle" type="button" aria-expanded="false" aria-controls="outline" aria-label="Jump to a section"><span></span><i aria-hidden="true">⌄</i></button><aside id="outline" class="section-rail" role="navigation" aria-label="Jump to a section"><a class="major" href="#opening"  aria-label="Introduction"><span>Introduction</span></a><a class="major" href="#score"  aria-label="What’s impressive"><span>What’s impressive</span></a><a class="sub" href="#timing"  aria-label="Timeline"><span>Timeline</span></a><a class="sub" href="#execution"  aria-label="Seasoned Roboticist"><span>Seasoned Roboticist</span></a><a class="sub" href="#perception"  aria-label="Active perception"><span>Active perception</span></a><a class="sub" href="#setup"  aria-label="Home setup"><span>Home setup</span></a><a class="sub" href="#policy"  aria-label="Writing tools"><span>Writing tools</span></a><a class="major" href="#air"  aria-label="What’s limited"><span>What’s limited</span></a><a class="sub" href="#drops"  aria-label="Drops"><span>Drops</span></a><a class="sub" href="#reset"  aria-label="Misalignment"><span>Misalignment</span></a><a class="sub" href="#repair"  aria-label="Recovery"><span>Recovery</span></a><a class="sub" href="#simulation"  aria-label="Greener in sim"><span>Greener in sim</span></a><a class="major" href="#general"  aria-label="Generalization"><span>Generalization</span></a><a class="major" href="#next"  aria-label="What’s next"><span>What’s next</span></a><a class="sub" href="#hill"  aria-label="Hill climbing"><span>Hill climbing</span></a><a class="sub" href="#reliability"  aria-label="Reliability"><span>Reliability</span></a><a class="sub" href="#language"  aria-label="Robot code"><span>Robot code</span></a><a class="sub" href="#laundry"  aria-label="Fold any laundry"><span>Fold any laundry</span></a><a class="sub" href="#library"  aria-label="Shared graphs"><span>Shared graphs</span></a><a class="sub" href="#control"  aria-label="Controllers"><span>Controllers</span></a><a class="major" href="#references"  aria-label="References"><span>References</span></a><a class="major" href="#cite"  aria-label="Cite this post"><span>Cite this post</span></a><a class="major" href="#discussion"  aria-label="Discussion"><span>Discussion</span></a></aside><article><p><span class="refwrap agents"><button type="button" class="note-trigger" aria-expanded="false" aria-controls="note-agents">Coding agents have made robotics much easier<sup aria-hidden="true">9</sup></button><span class="refpanel" role="group" aria-label="Agentic robotics" id="note-agents" hidden><strong class="refheading">Agentic robotics</strong><a href="https://shuoyangrobotics.github.io/posts/2026/12/physical-alignment-of-foundation-models/" target="_blank" rel="noreferrer"><b>Shuo Yang</b><span>Physical Alignment of Foundation Models</span></a><a href="https://x.com/npew/status/2136595923979604240" target="_blank" rel="noreferrer"><b>Peter Welinder</b><span>How much of a robotics engineer’s job can a coding agent do?</span></a><a href="https://x.com/Ken_Goldberg/status/2100986412762087909" target="_blank" rel="noreferrer"><b>Ken Goldberg</b><span>What changes when an agent can write and revise the controller.</span></a><a href="https://x.com/unixpickle/status/2098530245716357534" target="_blank" rel="noreferrer"><b>Alex Nichol</b><span>Stacking blocks. The last block ends up out of reach.</span></a><a href="https://x.com/yassineyousfi_/status/2097362500455211343" target="_blank" rel="noreferrer"><b>Yassine Yousfi</b><span>Getting an SO-101 to push a red box.</span></a><a href="https://x.com/frankzydou/status/2099338127915512297" target="_blank" rel="noreferrer"><b>Zhiyang Dou</b><span>Picking up a pen with one external camera.</span></a><a href="https://x.com/rokbenko/status/2100234282631360540" target="_blank" rel="noreferrer"><b>Rok Benko</b><span>Teaching a real arm to wave, one movement at a time.</span></a><a href="https://x.com/LongLeRobot/status/2126120490796286161" target="_blank" rel="noreferrer"><b>Long Le</b><span>Planning in simulation, then calibrating on scrap paper.</span></a><a href="https://zita-ch.github.io/tech-blog/?post=2026-12-07-Agentic%20trajectory%20synthesis%20rather%20than%20capture.md" target="_blank" rel="noreferrer"><b>Chong Zhang</b><span>Agentic Trajectory Synthesis Rather Than Capture</span></a></span></span>, and <span class="refwrap hardware"><button type="button" class="note-trigger" aria-expanded="false" aria-controls="note-hardware">the hardware<sup aria-hidden="true">4</sup></button><span class="refpanel" role="group" aria-label="Open hardware" id="note-hardware" hidden><strong class="refheading">Open hardware</strong><a href="https://huggingface.co/docs/lerobot/so101" target="_blank" rel="noreferrer"><b>LeRobot · SO-101</b><span>The parts list, assembly and calibration guide for my arms.</span></a><a href="https://tonyzhaozh.github.io/aloha/" target="_blank" rel="noreferrer"><b>Tony Zhao · ALOHA</b><span>Open hardware for two-handed teleoperation.</span></a><a href="https://wuphilipp.github.io/gello_site/" target="_blank" rel="noreferrer"><b>Philipp Wu · GELLO</b><span>A miniature arm made from inexpensive motors and 3D-printed parts controls a larger arm.</span></a><a href="https://mobile-aloha.github.io/" target="_blank" rel="noreferrer"><b>Mobile ALOHA</b><span>Two arms on a mobile base for tasks around the house.</span></a></span></span> is cheap enough to try at home. Though there is still gap before deployable reliability, it is an extremely exciting time.</p>
@@ -37,10 +72,103 @@
 <h2 id="score">What’s impressive</h2>
 <ol id="timing" class="milestones" aria-label="Timeline"><li><time datetime="2026-12-27T15:38">15:38</time><span>I asked for a 2×2 solver.</span></li><li><time datetime="2026-12-27T15:53">15:53</time><span>First pickup.</span></li><li><time datetime="2026-12-27T16:07">16:07</time><span>First attempt to turn a layer. The grip slipped.</span></li><li><time datetime="2026-12-27T16:33">16:33</time><span>First quarter turn.</span></li><li><time datetime="2026-12-27T18:49">18:49</time><span>I filmed the last two turns.</span></li></ol>
 <p>With the arms <a href="#calibration">very quickly calibrated</a>, I went from prompting to getting a working solution in 3 hours and 11 minutes. I didn’t even need to be present at the workstation.</p>
-<p>To be fair, I expected a coding agent to write a robot controller quickly. What surprised me was how methodical it was with a little prompting. When there wasn’t room for a finger behind the cube, the agent wrote a routine to nudge it into reach and try the same grasp again. Little decisions like that made me think these models already have a decent feel for the physical world.</p>
+<p>I expected a coding agent to write a robot controller quickly. What surprised me was how methodical it was with a little prompting. When there wasn’t room for a finger behind the cube, the agent wrote a routine to nudge it sideways. It still couldn’t get a normal grip, so it slid the gripper in from farther out and picked up the cube. Little decisions like that made me think these models already have a decent feel for the physical world.</p>
+<figure id="nudge" aria-label="How the arm gets a grip on a cube next to its base">
+  <div class="nudge-player">
+    <div class="nudge-view clip">
+      <video muted playsinline loop preload="metadata" poster="/writing/images/nudge-and-pickup.jpg" src="/writing/films/nudge-and-pickup.mp4" aria-label="Overhead view of the arm nudging the cube away from its base, picking it up and putting it back in reach."></video>
+      <svg class="action-ink" viewBox="0 0 480 360" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="ink-stuck" d="M15 3C7 -2 -4 6 6 12S9 27 0 22M21 2L36 1M29 2L27 23M42 2C41 12 38 24 47 23Q55 22 55 1M75 5C73 -2 61 2 61 16Q61 28 74 20M82 2L80 24M94 1L82 14M85 12L94 23M106 0L104 14M103 22l0 .4"/>
+          <path id="ink-nudge" d="M0 23L2 2L14 23L16 0M23 2C22 14 20 24 28 23Q36 22 36 2M43 2L42 23C61 23 60 0 43 2M77 5C75 -3 61 2 62 17C62 26 77 26 77 13L70 14M100 1L86 2L84 23L98 22M86 13L95 12"/>
+          <path id="ink-pick" d="M1 23L3 2C22 -1 19 15 3 14M23 2L21 23M43 5C41 -2 29 2 29 16Q29 28 42 20M50 2L48 24M62 1L50 14M53 12L62 23M79 2C78 14 76 24 84 23Q92 22 92 2M99 23L101 2C120 -1 117 15 101 14"/>
+          <path id="ink-glint" d="M0 -21Q2 -3 15 0Q2 2 0 21Q-2 2 -15 0Q-2 -3 0 -21Z"/>
+        </defs>
+        <g data-effect="stuck" opacity="0">
+          <g class="ink-letter" transform="translate(264 192) rotate(-7) skewX(-10)">
+            <use href="#ink-stuck" class="ink-shadow"/><use href="#ink-stuck"/>
+          </g>
+          <g data-pop="104 180" class="ink-rays">
+            <path d="M97 167L74 139L89 137Z M89 180L57 177L62 165Z M95 192L69 210L65 198Z"/>
+          </g>
+          <path class="ink-line" data-draw="" pathLength="1" d="M292 226Q181 288 104 213L109 234M104 213L126 216"/>
+        </g>
+        <g data-effect="nudge" opacity="0">
+          <g class="ink-letter" transform="translate(306 191) rotate(-7) skewX(-10)">
+            <use href="#ink-nudge" class="ink-shadow"/><use href="#ink-nudge"/>
+          </g>
+          <g data-shove="">
+            <path class="ink-line" data-draw="" pathLength="1" d="M285 203Q260 266 181 284L198 260M181 284L208 294"/>
+            <path class="ink-dash" d="M263 205L248 227L255 208Z M283 241Q267 262 246 269L267 253Z"/>
+          </g>
+        </g>
+        <g data-effect="pick" opacity="0">
+          <g class="ink-letter" transform="translate(268 291) rotate(-6) skewX(-10)">
+            <use href="#ink-pick" class="ink-shadow"/><use href="#ink-pick"/>
+          </g>
+          <path class="ink-line" data-draw="" pathLength="1" d="M226 287Q223 242 248 203L225 215M248 203L251 230"/>
+          <g data-spark="" class="ink-star">
+            <use href="#ink-glint"/>
+            <use href="#ink-glint" transform="translate(19 -14) scale(.48)"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="reach-steps" role="group" aria-label="Jump to a step in the video">
+      <button type="button" class="reach-pose cursor-interaction lit" data-pose="stuck" aria-current="step">
+        <svg viewBox="-42 -31 84 52" aria-hidden="true">
+          <defs>
+            <g id="reach-block" stroke-width="1.4">
+              <path d="M-12 0H12V12H-12ZM0 0V12" fill="#f3f2ef" stroke="#555550"/>
+              <path d="M-12 0H12V-12H-12ZM0 0V-12" fill="#ffe1bd" stroke="#b45510"/>
+            </g>
+            <path id="reach-desk" d="M-38 15H38" stroke="#97968e" stroke-width="1.6"/>
+            <path id="reach-base" d="M-35 14V-7H-20V14Z" fill="#dbdcd7" stroke="#81827d" stroke-width="1.3"/>
+          </defs>
+          <use href="#reach-desk"/><use href="#reach-base"/><use href="#reach-block" x="-5" y="1"/>
+          <path class="reach-hand" d="M-22 -12V-20H12V-4M-5 -20V-28"/>
+          <path class="reach-mark" d="M-27 -6L-17 4M-17 -6L-27 4"/>
+        </svg>
+        <span>Stuck</span>
+      </button>
+      <svg class="reach-arrow" viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8H18M12 2L18 8L12 14"/></svg>
+      <button type="button" class="reach-pose cursor-interaction" data-pose="nudge">
+        <svg viewBox="-42 -31 84 52" aria-hidden="true">
+          <use href="#reach-desk"/><use href="#reach-base"/><use href="#reach-block" x="9" y="1"/>
+          <path class="reach-hand" d="M-16 -10V-19H-6V5M-11 -19V-28"/>
+          <path class="reach-mark" d="M25 1H39M34 -4L39 1L34 6"/>
+        </svg>
+        <span>Nudge</span>
+      </button>
+      <svg class="reach-arrow" viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8H18M12 2L18 8L12 14"/></svg>
+      <button type="button" class="reach-pose cursor-interaction" data-pose="check">
+        <svg viewBox="-42 -31 84 52" aria-hidden="true">
+          <use href="#reach-desk"/><use href="#reach-base"/><use href="#reach-block" x="9" y="1"/>
+          <path class="reach-hand" d="M-9 -6V-20H27V-6M9 -20V-28"/>
+          <path class="reach-mark" d="M-17 3L-12 8L-5 -2"/>
+        </svg>
+        <span>Check</span>
+      </button>
+      <svg class="reach-arrow" viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8H18M12 2L18 8L12 14"/></svg>
+      <button type="button" class="reach-pose cursor-interaction" data-pose="pick">
+        <svg viewBox="-42 -31 84 52" aria-hidden="true">
+          <use href="#reach-desk" y="2"/><use href="#reach-block" y="-3"/>
+          <path class="reach-hand" d="M-15.5 0V-19H15.5V0M0 -19V-28"/>
+          <path class="reach-mark" d="M27 6V-9M22 -4L27 -9L32 -4"/>
+        </svg>
+        <span>Pick</span>
+      </button>
+    </div>
+  </div>
+  <div class="transport">
+    <button type="button" class="run" aria-label="Play the nudge and pickup">▶</button>
+    <input type="range" min="0" max="12.2" step=".01" value="0" aria-label="Seek the nudge and pickup, seconds">
+    <output>0.0 s</output>
+  </div>
+  <figcaption>Trials 1125 and 1127 at 1×, interpolated to 30 fps. I cut out the 2½ minutes in between.</figcaption>
+</figure>
 <h3 id="execution">Seasoned Roboticist</h3>
-<p>You can see that nudge in the <span class="refwrap policygraph"><button type="button" class="note-trigger" aria-expanded="false" aria-controls="note-policygraph"><strong>policy graph</strong></button><span class="refpanel" role="group" aria-label="Papers I gave the agent" id="note-policygraph" hidden><strong class="refheading">Papers I gave the agent</strong><a href="https://code-as-policies.github.io/" target="_blank" rel="noreferrer"><b>Code as Policies</b><span>Liang et al. show how to combine robot skills in code.</span></a><a href="https://arxiv.org/abs/2607.05369" target="_blank" rel="noreferrer"><b>Graph-as-Policy</b><span>Chen et al. in Ken Goldberg’s lab let agents revise the graph and tune the skills.</span></a><strong class="refheading">Related work</strong><a href="https://rpg-robot.github.io/#library" target="_blank" rel="noreferrer"><b>RPG</b><span>Wang et al. build a skill library in simulation. One skill uses an open gripper to pull an object close enough to pick up.</span></a></span></span> the agent wrote for both arms. I’d given it a few papers to start from. In an afternoon it sketched out what to try next, what could go wrong and how to recover.</p>
-<p>Here the arms turn the cube three times in a row. The gray branches show the recoveries the agent added later.</p>
+<p>Here the arms turn the cube three times in a row. The procedural branches in the <span class="refwrap policygraph"><button type="button" class="note-trigger" aria-expanded="false" aria-controls="note-policygraph"><strong>policy graph</strong></button><span class="refpanel" role="group" aria-label="Papers I gave the agent" id="note-policygraph" hidden><strong class="refheading">Papers I gave the agent</strong><a href="https://code-as-policies.github.io/" target="_blank" rel="noreferrer"><b>Code as Policies</b><span>Liang et al. show how to combine robot skills in code.</span></a><a href="https://arxiv.org/abs/2607.05369" target="_blank" rel="noreferrer"><b>Graph-as-Policy</b><span>Chen et al. in Ken Goldberg’s lab let agents revise the graph and tune the skills.</span></a><strong class="refheading">Related work</strong><a href="https://rpg-robot.github.io/#library" target="_blank" rel="noreferrer"><b>RPG</b><span>Wang et al. build a skill library in simulation. One skill uses an open gripper to pull an object close enough to pick up.</span></a></span></span> are fully developed by the agent. To be fair, I gave the agent relevant references, but the fact that it can just build something like this on its own is really cool.</p>
 <figure class="sequence-figure"><div class="sequence-view clip"><video muted controls playsinline preload="none" aria-label="Three consecutive quarter turns with a roll between moves" poster="/writing/images/sequence.jpg" src="/writing/films/sequence.mp4" ></video><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 373" class="mechanics working-map" role="img" aria-label="The arms lift, brace, turn and roll the cube. The upper branches handle a slip, jam or crooked layer. The lower branches check reach, visibility and completion."><defs><marker id="tip0" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a6a69f"/></marker><marker id="tip1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#d55c07"/></marker><marker id="branchTip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#b5b5b0"/></marker></defs><g class="transition" data-edge="lift"><path d="M110 204V166" marker-end="url(#tip0)"/><text class="edge-label" x="110" y="190" text-anchor="middle">lift</text></g><g class="transition" data-edge="brace"><path d="M167 115H263" marker-end="url(#tip0)"/><text class="edge-label" x="216" y="120" text-anchor="middle">brace</text></g><g class="transition" data-edge="turn"><path d="M379 111C430 100 430 159 381 149" marker-end="url(#tip0)"/><text class="edge-label" x="408" y="135" text-anchor="middle">turn</text></g><g class="transition" data-edge="release"><path d="M265 145H169" marker-end="url(#tip0)"/><text class="edge-label" x="216" y="150" text-anchor="middle">let go</text></g><g class="transition" data-edge="tilt"><path d="M152 164L277 203" marker-end="url(#tip0)"/><text class="edge-label" x="216" y="189" text-anchor="middle">tilt</text></g><g class="transition" data-edge="roll"><path d="M265 238H169" marker-end="url(#tip0)"/><text class="edge-label" x="216" y="243" text-anchor="middle">roll</text></g><g class="transition" data-edge="read"><path d="M53 257C2 268 2 209 51 219" marker-end="url(#tip0)"/><text class="edge-label" x="24" y="243" text-anchor="middle">read</text></g><g class="holder" data-holder="right"><rect x="54" y="96" width="112" height="68" rx="6"/><g transform="translate(110 124) scale(0.66)"><g transform="rotate(0)"><path d="M-19 0H19V19H-19ZM0 0V19" fill="#f3f2ef" stroke="#555550" stroke-width="1.6"/><g transform="translate(0 0)"><path d="M-19 0H19V-19H-19ZM0 0V-19" fill="#ffe1bd" stroke="#b45510" stroke-width="1.6"/></g><path d="M-24 -4V-25H24V-4M0 -25V-36" stroke-width="5.5" class="claw"/></g><path d="M-34 23H34" stroke="#97968e" stroke-width="2"/></g><text class="state-label" x="110" y="154" text-anchor="middle">Right hand</text></g><g class="holder" data-holder="both"><rect x="266" y="96" width="112" height="68" rx="6"/><g transform="translate(322 124) scale(0.66)"><g transform="rotate(0)"><path d="M-19 0H19V19H-19ZM0 0V19" fill="#f3f2ef" stroke="#555550" stroke-width="1.6"/><g transform="translate(0 0)"><path d="M-19 0H19V-19H-19ZM0 0V-19" fill="#ffe1bd" stroke="#b45510" stroke-width="1.6"/></g><path d="M-24 -4V-25H24V-4M0 -25V-36" stroke-width="5.5" class="claw"/><path d="M-4 24H-25V-1M-25 12H-37M-23 23H23V5" stroke-width="5" class="claw"/></g></g><text class="state-label" x="322" y="154" text-anchor="middle">Both hands</text></g><g class="holder" data-holder="table"><rect x="54" y="204" width="112" height="68" rx="6"/><g transform="translate(110 232) scale(0.66)"><g transform="rotate(0)"><path d="M-19 0H19V19H-19ZM0 0V19" fill="#f3f2ef" stroke="#555550" stroke-width="1.6"/><g transform="translate(0 0)"><path d="M-19 0H19V-19H-19ZM0 0V-19" fill="#ffe1bd" stroke="#b45510" stroke-width="1.6"/></g></g><path d="M-34 23H34" stroke="#97968e" stroke-width="2"/></g><text class="state-label" x="110" y="262" text-anchor="middle">On the table</text></g><g class="holder" data-holder="edge"><rect x="266" y="204" width="112" height="68" rx="6"/><g transform="translate(322 232) scale(0.66)"><g transform="rotate(-37)"><path d="M-19 0H19V19H-19ZM0 0V19" fill="#f3f2ef" stroke="#555550" stroke-width="1.6"/><g transform="translate(0 0)"><path d="M-19 0H19V-19H-19ZM0 0V-19" fill="#ffe1bd" stroke="#b45510" stroke-width="1.6"/></g><path d="M-24 -4V-25H24V-4M0 -25V-36" stroke-width="5.5" class="claw"/></g></g><text class="state-label" x="322" y="262" text-anchor="middle">On an edge</text></g><text class="loop-counter" x="216" y="89" text-anchor="middle"></text><path class="recovery-edge" d="M98 96Q98 84 83 84H77Q68 84 68 70" marker-end="url(#branchTip)"/><g transform="translate(68 18)"><g transform="translate(0 4) scale(0.42)"><g transform="rotate(13)"><path d="M-19 0H19V19H-19ZM0 0V19" fill="#f3f2ef" stroke="#555550" stroke-width="1.6"/><g transform="translate(0 0)"><path d="M-19 0H19V-19H-19ZM0 0V-19" fill="#ffe1bd" stroke="#b45510" stroke-width="1.6"/></g></g><path d="M-34 23H34" stroke="#97968e" stroke-width="2"/></g><path class="claw" stroke-width="2.7" d="M-11 -5V-13H11V-5M0 -13V-17"/></g><g class="remedy"><text class="condition" x="68" y="46" text-anchor="middle">Grip lost</text><text class="reply" x="68" y="64" text-anchor="middle">Stop and retry</text></g><path class="recovery-edge" d="M292 96Q292 77 275 77H224Q216 77 216 70" marker-end="url(#branchTip)"/><g transform="translate(216 18)"><g transform="translate(0 3) scale(0.49)"><g transform="rotate(0)"><path d="M-19 0H19V19H-19ZM0 0V19" fill="#f3f2ef" stroke="#555550" stroke-width="1.6"/><g transform="translate(-6 0)"><path d="M-19 0H19V-19H-19ZM0 0V-19" fill="#ffe1bd" stroke="#b45510" stroke-width="1.6"/></g></g><path d="M-34 23H34" stroke="#97968e" stroke-width="2"/><path class="claw" stroke-width="5" d="M-25 10V-29H28V10M2 -29V-39"/></g></g><g class="remedy"><text class="condition" x="216" y="46" text-anchor="middle">Turn jammed</text><text class="reply" x="216" y="64" text-anchor="middle">Squeeze seam</text></g><path class="recovery-edge" d="M338 96Q338 84 351 84H354Q364 84 364 70" marker-end="url(#branchTip)"/><g transform="translate(364 18)"><g transform="translate(-2 0) scale(0.55)"><g transform="rotate(0)"><path d="M-19 0H19V19H-19ZM0 0V19" fill="#f3f2ef" stroke="#555550" stroke-width="1.6"/><g transform="translate(10 0)"><path d="M-19 0H19V-19H-19ZM0 0V-19" fill="#ffe1bd" stroke="#b45510" stroke-width="1.6"/></g></g><path d="M-34 23H34" stroke="#97968e" stroke-width="2"/></g></g><g class="remedy"><text class="condition" x="364" y="46" text-anchor="middle">Layers askew</text><text class="reply" x="364" y="64" text-anchor="middle">Press corners</text></g><path class="recovery-edge" d="M89 272Q89 287 78 287Q68 287 68 302" marker-end="url(#branchTip)"/><g transform="translate(68 321)"><g transform="translate(4 0) scale(0.5)"><g transform="rotate(0)"><path d="M-19 0H19V19H-19ZM0 0V19" fill="#f3f2ef" stroke="#555550" stroke-width="1.6"/><g transform="translate(0 0)"><path d="M-19 0H19V-19H-19ZM0 0V-19" fill="#ffe1bd" stroke="#b45510" stroke-width="1.6"/></g></g><path d="M-34 23H34" stroke="#97968e" stroke-width="2"/></g><path fill="#787873" d="M-15 -13h7v25h-7z"/></g><g class="remedy"><text class="condition" x="68" y="349" text-anchor="middle">Near the base</text><text class="reply" x="68" y="367" text-anchor="middle">Nudge or drag</text></g><path class="recovery-edge" d="M110 272V281Q110 290 120 290H206Q216 290 216 301" marker-end="url(#branchTip)"/><g transform="translate(216 321)"><g transform="translate(-4 1) scale(0.48)"><g transform="rotate(-9)"><path d="M-19 0H19V19H-19ZM0 0V19" fill="#f3f2ef" stroke="#555550" stroke-width="1.6"/><g transform="translate(0 0)"><path d="M-19 0H19V-19H-19ZM0 0V-19" fill="#ffe1bd" stroke="#b45510" stroke-width="1.6"/></g></g><path d="M-34 23H34" stroke="#97968e" stroke-width="2"/></g><text class="state-label" x="13" y="-3" text-anchor="middle">?</text></g><g class="remedy"><text class="condition" x="216" y="349" text-anchor="middle">View unclear</text><text class="reply" x="216" y="367" text-anchor="middle">Roll for a view</text></g><path class="recovery-edge" d="M135 272V275Q135 281 143 281H353Q364 281 364 301" marker-end="url(#branchTip)"/><g transform="translate(364 321)"><path stroke="#525951" fill="none" d="M-10 0l7 7 14-15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g class="remedy"><text class="condition" x="364" y="349" text-anchor="middle">Solved</text><text class="reply" x="364" y="367" text-anchor="middle">Finish</text></g></svg></div><figcaption>Three turns in one continuous take.</figcaption></figure>
 <p>It reminded me of <a href="https://www.youtube.com/watch?v=LgaFkWCtSGU&amp;t=56s">Russ Tedrake’s 2019 dishwasher demo at TRI</a>. A few lines of code might be enough to slip a finger under the rim of a plate and scoop it up. I’d always assumed it took a seasoned roboticist to anticipate the edge cases and write the recoveries by hand.</p>
 <h3 id="perception">Active perception</h3>
@@ -81,7 +209,7 @@
        <p class="move-note" aria-live="polite"></p>
        <div class="code-label">Pseudocode</div>
        <pre class="live-code"><code></code></pre></figure>
-<p><strong>The agent can revise both the plan and the code behind each move.</strong> <a href="#paper-cap">Liang et al.</a> showed how to compose skills in code. <a href="#paper-gap">Chen et al.</a> let agents revise the graph and tune the skills. When my cube landed against the base of an arm, the agent wrote a new primitive to drag it into reach with one finger. That’s <a href="#paper-pregrasp">nonprehensile manipulation</a>. If the finger missed, the agent could go back into the controller and change where it landed.</p>
+<p>The agent can revise both the plan and the code behind each move. <a href="#paper-cap">Liang et al.</a> showed how to compose skills in code. <a href="#paper-gap">Chen et al.</a> let agents revise the graph and tune the skills. When my cube landed against the base of an arm, the agent wrote a new primitive to drag it into reach with one finger. That’s <a href="#paper-pregrasp">nonprehensile manipulation</a>. If the finger missed, the agent could go back into the controller and change where it landed.</p>
 <figure id="examples" class="demonstrations" aria-label="Four ways to use contact in manipulation"><a href="https://www.youtube.com/watch?v=v8v1mNRLYkY" data-film="v8v1mNRLYkY" data-seconds="0" rel="noopener noreferrer" target="_blank">
         <span class="thumb"><img alt="" loading="lazy" referrerpolicy="no-referrer" src="https://i.ytimg.com/vi/v8v1mNRLYkY/hqdefault.jpg"><span aria-hidden="true">▶</span></span>
         <b>Push to grasp</b><small>Dogar et al.</small></a><a href="https://www.youtube.com/watch?v=XqRczI4Fepk" data-film="XqRczI4Fepk" data-seconds="0" rel="noopener noreferrer" target="_blank">
@@ -91,8 +219,8 @@
         <b>Load a dishwasher</b><small>Toyota Research Institute</small></a><a href="https://www.youtube.com/watch?v=nog-fOgFKdc" data-film="nog-fOgFKdc" data-seconds="0" rel="noopener noreferrer" target="_blank">
         <span class="thumb"><img alt="" loading="lazy" referrerpolicy="no-referrer" src="https://i.ytimg.com/vi/nog-fOgFKdc/hqdefault.jpg"><span aria-hidden="true">▶</span></span>
         <b>Brace and pull</b><small>Grannen et al.</small></a></figure>
-<p><a href="#paper-push">Dogar et al.</a> push to get a better grasp. In <a href="https://manipulation.mit.edu/force.html">Russ Tedrake’s kitchen example</a>, his daughter Maya frees a box with a utensil. <a href="https://www.youtube.com/watch?v=LgaFkWCtSGU&amp;t=56s">TRI’s robot</a> lets a dish rack guide a plate. <a href="#paper-contact">Posa et al.</a> show how to plan motions that use contact.</p>
-<p>What should the other hand do? <a href="#paper-buds">Grannen et al.</a> in Dorsa Sadigh’s group show a lovely example. One hand pins a jacket next to the zipper while the other pulls. My left gripper does much the same thing when it braces the bottom of the cube.</p>
+<p><a href="#paper-push">Dogar et al.</a> push to get a better grasp. In <a href="https://manipulation.mit.edu/force.html">Russ Tedrake’s kitchen example</a>, his daughter Maya frees a box with a utensil. <a href="https://www.youtube.com/watch?v=LgaFkWCtSGU&amp;t=56s">TRI’s robot</a> lets a dish rack guide a plate. <a href="#paper-contact">Posa et al.</a> show how to plan motions that use contact. For bimanual manipulation, <a href="#paper-buds">Grannen et al.</a> show that one hand pins a jacket next to the zipper while the other pulls.</p>
+<p id="chaining"><strong>What is beautiful about these agentic primitives</strong> is that they can be chained and combined to produce higher levels of abstraction. With capable coding agents, instead of grad students sweating nights and days, very complex and dexterous maneuvers seem no longer out of reach.</p>
 <h2 id="air">What’s limited</h2>
 <p>On my desk the cube kept slipping out of the gripper or landing with its layers crooked. <strong>I was surprised by how rarely either happened in simulation.</strong> I’m still working on both.</p>
 <h3 id="drops">First, the robot drops the cube a lot</h3>
@@ -217,6 +345,118 @@
   }
   document.addEventListener('visibilitychange', countView);
   countView();
+})();
+</script>
+<script>
+;(()=>{
+  const fig=document.getElementById('nudge');
+  const movie=fig.querySelector('video'),play=fig.querySelector('.run'),scrub=fig.querySelector('input'),time=fig.querySelector('output');
+  const poses=Array.from(fig.querySelectorAll('[data-pose]'));
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Trial 1125 begins at 1.4 s. Trial 1127 begins at 2.4 s and enters the cut at 5.0 s.
+  // The diagram summarizes the two trials. Times follow the recorded motion marks.
+  const cues=[
+    [0,'stuck','Stuck against the base'],
+    [2.17,'nudge','Nudge the cube sideways'],
+    [4.03,'check','Check that the gripper fits'],
+    [8.18,'pick','Pick up the cube and bring it back']
+  ];
+  const jump={stuck:0,nudge:2.41,check:4.32,pick:8.42};
+  // Animate only the ink. Anchor all strokes to the displayed camera frame
+  // so that pauses, scrubbing and loop boundaries never run a separate clock.
+  const effects=[['stuck',0,1.68],['nudge',2.17,3.98],['pick',8.18,10.34]].map(([id,start,end])=>{
+    const group=fig.querySelector('[data-effect="'+id+'"]'),line=group.querySelector('[data-draw]');
+    line.setAttribute('stroke-dasharray','1 1');
+    return {id,start,end,group,line,on:false};
+  });
+  const rays=fig.querySelector('[data-pop]'),shove=fig.querySelector('[data-shove]'),spark=fig.querySelector('[data-spark]');
+  const clamp01=x=>Math.min(1,Math.max(0,x));
+  function ink(t){
+    for(const fx of effects){
+      const a=t-fx.start,b=fx.end-t;
+      if(a<0||b<=0){
+        if(fx.on)fx.group.setAttribute('opacity','0');
+        fx.on=false;
+        continue;
+      }
+      fx.on=true;
+      const still=reduce.matches;
+      const enter=fx.start===0?1:clamp01(a/.13);
+      fx.group.setAttribute('opacity',still?1:Math.min(enter,clamp01(b/.18)));
+      const drawn=still?1:1-Math.pow(1-clamp01((a+.04)/.39),2);
+      fx.line.setAttribute('stroke-dashoffset',1-drawn);
+      if(fx.id==='stuck'){
+        const scale=still?1:1+.24*Math.sin(a*21)*Math.exp(-a*3.6);
+        rays.setAttribute('transform','translate(104 180) scale('+scale+') translate(-104 -180)');
+      }else if(fx.id==='nudge'){
+        const amt=still?0:clamp01((a-.4)/.86);
+        shove.setAttribute('transform','translate('+(-13*amt)+' '+(9*amt)+')');
+      }else{
+        const k=clamp01((t-9.36)/.97);
+        const size=still?0:Math.sin(k*Math.PI)**.7;
+        const x=248+74*clamp01((t-9.55)/.53);
+        spark.setAttribute('transform','translate('+x+' '+(179-k*48)+') scale('+size+')');
+      }
+    }
+  }
+  let active,frame=0,held=reduce.matches,inView=false;
+  movie.defaultMuted=true;movie.muted=true;
+  function show(pts=movie.currentTime){
+    const t=Math.min(+scrub.max,pts), label=t.toFixed(1)+' s';
+    ink(t);
+    if(!movie.seeking || movie.paused) scrub.value=t;
+    scrub.style.setProperty('--pct',t*100/scrub.max+'%');
+    if(time.value!==label)time.value=label;
+    let cue=cues[0];
+    for(const c of cues)if(t>=c[0])cue=c;
+    if(cue===active)return;
+    active=cue;
+    scrub.setAttribute('aria-valuetext',cue[2]);
+    for(const el of poses){
+      const current=el.dataset.pose===cue[1];
+      el.classList.toggle('lit',current);
+      if(current)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
+    }
+  }
+  const schedule=movie.requestVideoFrameCallback?.bind(movie)||requestAnimationFrame;
+  const cancel=movie.cancelVideoFrameCallback?.bind(movie)||cancelAnimationFrame;
+  function tick(now,info){
+    show(info?.mediaTime??movie.currentTime);
+    if(!movie.paused&&!movie.ended)frame=schedule(tick);
+  }
+  function icon(){
+    cancel(frame);
+    play.textContent=movie.paused?'▶':'Ⅱ';
+    play.setAttribute('aria-label',(movie.paused?'Play':'Pause')+' the nudge and pickup');
+    tick();
+  }
+  function sync(){
+    if(held||!inView||document.hidden){movie.pause();return}
+    if(movie.ended||movie.currentTime>=+scrub.max-.01)movie.currentTime=0;
+    movie.play().catch(icon);
+  }
+  function toggle(){held=!movie.paused;sync()}
+  function go(t){
+    movie.currentTime=t;
+    show();
+  }
+  movie.addEventListener('seeking',()=>{if(movie.paused)held=true});
+  for(const el of poses)el.addEventListener('click',()=>go(jump[el.dataset.pose]));
+  movie.addEventListener('loadedmetadata',()=>{
+    if(Number.isFinite(movie.duration))scrub.max=movie.duration;
+    show();
+  });
+  for(const event of ['play','pause','ended'])movie.addEventListener(event,icon);
+  movie.addEventListener('seeked',()=>show());
+  play.onclick=movie.onclick=toggle;
+  scrub.oninput=()=>{const t=+scrub.value;held=true;movie.pause();go(t)};
+  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{
+    inView=e.isIntersecting&&e.intersectionRatio>=.20;sync()
+  },{threshold:[0,.20]}).observe(fig);
+  else{inView=true;sync()}
+  document.addEventListener('visibilitychange',sync);
+  reduce.addEventListener?.('change',()=>{held=reduce.matches;sync()});
+  icon()
 })();
 </script>
 </body></html>
