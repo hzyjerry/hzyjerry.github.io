@@ -41,7 +41,7 @@
  if(!fig)return;
  const actual=one(fig,'.actual'),cell=one(fig,'.cell'),model=one(fig,'.neutral');
  const diagram=one(fig,'.sketch'),kind=one(fig,'.preview-kind'),tray=one(fig,'.puzzle');
- const assets=new URL('.',document.querySelector('script[src$="motion.js"]').src);
+ const assets=new URL('.',document.currentScript.src);
  const playKey=one(fig,'.run'),range=one(fig,'input'),time=one(fig,'output');
  const verify=one(fig,'.verify'),view=one(fig,'.camera-kind');
  const menu=many(fig,'[data-sequence]'),hint=one(fig,'.move-note'),code=one(fig,'.live-code code');
@@ -162,7 +162,7 @@
    const m=segments[idx];
    if(source.readyState>=2&&!source.seeking){
      if(source.currentTime>=m.to-.042 || source.ended){
-        if(idx===segments.length-1){at=length;pause();return}
+        if(idx===segments.length-1){start(0);return}
         const next=segments[idx+1];
         if(!source.ended&&m.x===undefined&&next.x===undefined&&Math.abs(m.to-next.from)<.001){
           at=next.start;active(idx+1);paint();
@@ -176,7 +176,6 @@
  function start(t=at){
    pause();
    started=true;
-   if(typeof stopOthers==='function')stopOthers(fig);
    locate(t>length-.03?0:t);
    const id=++token;
    running=true;paint();
@@ -186,7 +185,8 @@
      if(source.error)hint.textContent=word('The recording is unavailable.','录像未能载入。');
    });
  }
- function toggle(){if(running)pause();else start()}
+ const want=watchFilm(one(fig,'.motion-pair'),()=>{if(!running)start()},pause);
+ function toggle(){want(!running)}
  function choose(name,autoplay=true){
    pause();
    const track=recordings[name];
@@ -208,7 +208,7 @@
      b.type='button';b.textContent=m.title;
      b.setAttribute('aria-label',(i+1)+'. '+m.title);
      b.title=word('Play from here','从这一步开始播放');
-     b.onclick=()=>start(m.start);
+     b.onclick=()=>{pause();at=m.start;want(true)};
      return b;
    });
    tray.replaceChildren(...pieces);
@@ -218,7 +218,7 @@
      return line;
    });
    code.replaceChildren('def '+track.name+'(cube):',...lines.flatMap(line=>['\n',line]));
-   if(autoplay)start(0);
+   if(autoplay)want(true);
    else {
      // The saved poster shows the turn. Playback begins at pickup.
      active(2);paint();
@@ -238,9 +238,7 @@
  model.addEventListener('error',()=>{if(idx>=0&&segments[idx].plan)model.removeAttribute('src')},{once:true});
  one(fig,'.motion-pair').onclick=toggle;
  playKey.onclick=toggle;
- range.oninput=()=>{const t=+range.value;pause();started=true;locate(t)};
+ range.oninput=()=>{const t=+range.value;want(false);started=true;locate(t)};
  for(const b of menu)b.onclick=()=>choose(b.dataset.sequence);
- document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
  choose('turn',false);
- if(typeof frames!=='undefined'&&typeof frames.push==='function')frames.push({box:fig,pause});
 })();

@@ -2,26 +2,54 @@
 const q=(s,e=document)=>e.querySelector(s),all=(s,e=document)=>[...e.querySelectorAll(s)];
 const zh=document.documentElement.lang.startsWith('zh'),L=(en,cn)=>zh?cn:en;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-const frames=[];
-function stopOthers(box){
-  for(const pair of frames)if(pair.box!==box)pair.pause();
-  all('video').forEach(v=>{if(!box.contains(v))v.pause()});
+// Each figure owns one timeline, even if it shows two camera feeds.
+// Only a reader's play, pause or seek changes their choice on re-entry.
+const filmMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function watchFilm(target,run,pause){
+  let visible=false,choice=null;
+  function sync(){
+    const allowed=choice===null?!filmMotion.matches:choice;
+    if(visible&&allowed&&!document.hidden&&!q('#reference-player[open]'))run();
+    else pause();
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{
+      const seen=entry.isIntersecting&&entry.intersectionRatio>=.1;
+      if(visible===seen)return;
+      visible=seen;sync();
+    },{threshold:[0,.1]}).observe(target);
+  }else visible=true;
+  if(target.tagName==='VIDEO')target.addEventListener('ended',sync);
+  document.addEventListener('visibilitychange',sync);
+  document.addEventListener('referencechange',sync);
+  filmMotion.addEventListener?.('change',sync);
+  // Explicit controls still work in browsers without a visibility observer.
+  return play=>{choice=play;play?run():pause()};
 }
-function play(v,t){
-  if(t!==undefined)v.currentTime=t;
-  v.play().catch(()=>{if(v.error)v.controls=true});
+
+const sequenceFilm=q('.sequence-view video');
+if(sequenceFilm){
+  const v=sequenceFilm;
+  v.loop=true;
+  let autoPaused=false;
+  const choose=watchFilm(v,()=>{
+    autoPaused=false;
+    if(v.paused)v.play().catch(()=>{v.controls=true});
+  },()=>{autoPaused=true;v.pause()});
+  v.addEventListener('pause',()=>{
+    if(v.paused&&!autoPaused&&!v.ended&&!v.seeking)choose(false);
+  });
+  v.addEventListener('play',()=>{if(!v.paused&&autoPaused)choose(true)});
 }
-all('.clip video').forEach(v=>{if(!v.closest('.paired'))v.onplay=()=>stopOthers(v)});
-all('[data-at]').forEach(b=>b.onclick=()=>play(q('video',b.closest('figure')),+b.dataset.at));
 function link(box,offsets,render){
  const videos=all('video',box),slider=q('input',box),btn=q('.openclip',box),out=q('output',box);
  const lo=+slider.min,hi=+slider.max,icon=(active)=>{btn.textContent=active?'Ⅱ':'▶';btn.setAttribute('aria-label',active?L('Pause','暂停'):L('Play','播放'))};
- let t=+slider.value,raf=0,running=false,last=0;
+ let t=+slider.value,raf=0,running=false,last=0,token=0;
  function paint(){
    slider.value=t;slider.style.setProperty('--pct',100*(t-lo)/(hi-lo)+'%');
    out.textContent=t.toFixed(2)+' s';if(render)render(t);
  }
- function pause(){running=false;cancelAnimationFrame(raf);videos.forEach(v=>v.pause());icon(false)}
+ function pause(){running=false;token++;cancelAnimationFrame(raf);videos.forEach(v=>v.pause());icon(false)}
  function seek(s){
    t=clamp(s,lo,hi);
    videos.forEach((v,i)=>{v.currentTime=t+offsets[i]});paint();
@@ -34,20 +62,27 @@ function link(box,offsets,render){
      const b=videos[1];if(b.readyState>=2&&!b.seeking&&Math.abs(b.currentTime-t-offsets[1])>.13)b.currentTime=t+offsets[1];
    }else t+=(now-last)/1000;
    last=now;t=clamp(t,lo,hi);paint();
-   if(t>=hi-.005)pause();else raf=requestAnimationFrame(loop);
+   if(t>=hi-.005){pause();seek(lo);run()}else raf=requestAnimationFrame(loop);
  }
- function toggle(){
-   if(running)return pause();
-   stopOthers(box);running=true;icon(true);
+ function run(){
+   if(running)return;
+   const id=++token;
+   running=true;icon(true);
    seek(t>=hi-.01?lo:t);
-   videos.forEach(v=>v.play().catch(()=>{if(v.error){pause();videos.forEach(v=>v.controls=true)}}));
+   videos.forEach(v=>v.play().catch(()=>{
+     if(id!==token)return;
+     pause();
+     if(v.error)videos.forEach(v=>v.controls=true);
+   }));
    last=performance.now();raf=requestAnimationFrame(loop);
  }
- btn.onclick=toggle;slider.oninput=()=>{pause();seek(+slider.value)};
+ const want=watchFilm(q('.pair',box),run,pause);
+ const toggle=()=>want(!running);
+ btn.onclick=toggle;slider.oninput=()=>{want(false);seek(+slider.value)};
  for(const v of videos){v.controls=false;v.onclick=()=>{if(!v.controls)toggle()}}
- const jump=s=>{pause();seek(s)};
+ const jump=s=>{want(false);seek(s)};
  all('[data-jump]',box).forEach(b=>b.onclick=()=>jump(+b.dataset.jump));
- frames.push({box,pause});icon(false);
+ icon(false);
  if(lo>0)seek(t);else paint();
  return jump;
 }
@@ -59,7 +94,6 @@ function comparison(box){
  const clips=all('.panes video',box).map(v=>({v,start:+v.dataset.start||0,end:+v.dataset.end||Infinity,
    repeats:+v.dataset.repeats||1,lap:-1}));
  if(!btn||!bar||!out||clips.length!==2)return;
- const cycle=box.classList.contains('corrections')||box.classList.contains('handoff-film');
  let time=0,total=0,master,active=false,token=0,frame=0,native=false;
  function paint(){
    bar.value=time;
@@ -92,7 +126,11 @@ function comparison(box){
  function fallback(){
    if(native)return;
    native=true;pause();box.classList.remove('joined');
-   for(const {v} of clips){v.loop=false;v.controls=true;v.onclick=null;v.onplay=()=>stopOthers(box)}
+   for(const {v} of clips){v.loop=false;v.controls=true;v.onclick=null}
+ }
+ function blocked(error){
+   if(error.name==='NotAllowedError'||error.name==='AbortError')pause();
+   else fallback();
  }
  function lap(c){return Math.min(c.repeats-1,Math.floor(time/c.period))}
  function locate(c){
@@ -122,7 +160,7 @@ function comparison(box){
      if(!v.paused)v.pause();
    }else if(v.paused&&time-turn*c.period>=c.hold){
      const id=token;
-     v.play().catch(()=>{if(id===token&&c.lap===turn)fallback()});
+     v.play().catch(error=>{if(id===token&&c.lap===turn)blocked(error)});
    }
  }
  function tick(){
@@ -140,17 +178,15 @@ function comparison(box){
        }
      }
      if(time>=total-.008){
-       time=total;paint();pause();
-       if(cycle&&box.getBoundingClientRect().bottom>0&&box.getBoundingClientRect().top<innerHeight&&!document.hidden){seek(0);toggle()}
+       pause();seek(0);run();
        return
      }
      paint();
    }
    frame=requestAnimationFrame(tick);
  }
- function toggle(){
-   if(active)return pause();
-   stopOthers(box);
+ function run(){
+   if(active||native)return;
    if(total&&time>=total-.02)seek(0);
    const id=++token;active=true;btn.textContent='Ⅱ';
    btn.setAttribute('aria-label',L('Pause both clips','同时暂停两段视频'));
@@ -162,23 +198,24 @@ function comparison(box){
      }
      if(time>=c.span)continue;
      if(Math.abs(c.v.currentTime-locate(c))>.015)c.v.currentTime=locate(c);
-     c.v.play().catch(()=>{if(id===token)fallback()});
+     c.v.play().catch(error=>{if(id===token)blocked(error)});
    }
    frame=requestAnimationFrame(tick);
  }
  bar.min=0;bar.step=.01;bar.disabled=true;
  bar.setAttribute('aria-label',L('Seek both clips','调整两段视频的进度'));
- bar.oninput=()=>{seek(+bar.value);pause()};
+ const want=watchFilm(q('.panes',box),run,pause);
+ const toggle=()=>want(!active);
+ bar.oninput=()=>{want(false);seek(+bar.value)};
  btn.onclick=toggle;
  for(const {v} of clips){
    v.controls=false;v.onclick=toggle;
    v.addEventListener('loadedmetadata',measure);
    v.addEventListener('error',fallback);
  }
- frames.push({box,pause});box.classList.add('joined');measure();pause();paint();
+ box.classList.add('joined');measure();pause();paint();
 }
 all('figure.paired').forEach(comparison);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)frames.forEach(f=>f.pause())});
 if(q('#reply')&&location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname)){
  const form=q('#reply'),out=q('#response'),key='comments/'+document.body.dataset.post;
  async function init(){try{

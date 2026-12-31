@@ -17,16 +17,17 @@
  close.type='button';close.textContent=cn?'关闭':'Close';
  close.onclick=()=>dialog.close();
  host.append(visit,close);dialog.append(host);document.body.append(dialog);
- dialog.addEventListener('close',()=>dialog.querySelector('iframe')?.remove());
+ const refresh=()=>document.dispatchEvent(new Event('referencechange'));
+ dialog.addEventListener('close',()=>{dialog.querySelector('iframe')?.remove();refresh()});
  for(const a of tiles)a.addEventListener('click',e=>{
    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-   e.preventDefault();if(typeof stopOthers==='function')stopOthers(dialog);
+   e.preventDefault();
    const view=document.createElement('iframe');
    view.src='https://www.youtube-nocookie.com/embed/'+a.dataset.film+'?autoplay=1&start='+a.dataset.seconds;
    view.allow='autoplay; fullscreen; picture-in-picture';
    view.title=a.querySelector('b').textContent;
    view.referrerPolicy='strict-origin-when-cross-origin';
    dialog.setAttribute('aria-label',view.title);visit.href=a.href;
-   dialog.prepend(view);dialog.showModal();close.focus();
+   dialog.prepend(view);dialog.showModal();refresh();close.focus();
  });
 })();
