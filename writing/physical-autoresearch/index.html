@@ -1644,19 +1644,25 @@ const clipLoads=new Map();
 function prepareClip(v){
  if(v.hasAttribute('src'))return;
  const k=v.dataset.clip,file=media[k].mp4;
- if(file.startsWith('data:')||filmURLCache.has(k)||!window.fetch||!window.URL?.createObjectURL){
+ if(file.startsWith('data:')||filmURLCache.has(k)||!window.AbortController||!window.fetch||!window.URL?.createObjectURL){
    v.src=filmURLCache.get(k)||filmURL(k);
    return
  }
  if(!clipLoads.has(k)){
-   const req=fetch(file).then(async response=>{
+   // Keep complete responses separate from previously cached byte ranges.
+   // On a slow connection, fall back to the native streaming player.
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),6000);
+   const req=fetch(file+'?full=1',{signal:controller.signal}).then(async response=>{
      if(!response.ok||response.status!==200)throw Error('Incomplete clip');
      const fileBlob=await response.blob();
      if(!fileBlob.size||!fileBlob.type.startsWith('video/'))throw Error('Unexpected media');
      const url=URL.createObjectURL(fileBlob);
      filmURLCache.set(k,url);
      return url
-   }).catch(()=>file).finally(()=>clipLoads.delete(k));
+   }).catch(()=>{filmURLCache.set(k,file);return file}).finally(()=>{
+     clearTimeout(timer);clipLoads.delete(k)
+   });
    clipLoads.set(k,req)
  }
  return clipLoads.get(k).then(url=>{if(!v.hasAttribute('src'))v.src=url})
@@ -1664,7 +1670,10 @@ function prepareClip(v){
 async function playInline(v){
  const load=prepareClip(v);
  if(load)await load;
- if(v.autoplay&&v.paused&&!document.hidden&&!watch.open)await v.play()
+ if(v.autoplay&&!document.hidden&&!watch.open){
+   v.preload='auto';
+   if(v.paused)await v.play()
+ }
 }
 function markCable(v){
  const host=v.parentElement;
