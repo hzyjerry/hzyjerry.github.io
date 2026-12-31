@@ -1771,7 +1771,7 @@ function tracks(coord){
  arrows.innerHTML=links+selected;
  const r=T[chosen-1],result=r.m?time(shown(r))+(adj()?' adjusted':''):'Unfinished';
  const title=focusEvent?discoveries[chapter][1]+' · '+(chosen===186?'in ':'before '):'';
- return label(w/2,21,title+(small?'#':'Attempt ')+chosen+' · '+result,'middle','big');
+ return label(w/2,21,title+(w<530?'#':'Attempt ')+chosen+' · '+result,'middle','big');
 }
 const watch=$('#watch');
 function play(k,start=0){
