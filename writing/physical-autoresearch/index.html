@@ -1183,7 +1183,7 @@ article .logline{border:0;padding:0 0 0 13px;border-left:2px solid #d4bd98;margi
 .view-labels span:before{content:"";display:inline-block;background:#38836b;border-radius:50%;width:.52em;height:.52em;margin:0 .4em .1em 0}
 .view-labels span.stuck:before{background:#c75a0a}
 #climb #graph .step-name{font:530 12.5px var(--sans);cursor:pointer;fill:#484844}
-#climb #graph .step-name tspan{font-weight:650;fill:var(--accent)}
+#climb #graph .step-name tspan{font-weight:650;fill:var(--accent);paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}
 #climb #graph .sel-step .step-name{font-weight:640;fill:var(--accent)}
 #graph .step-target{cursor:pointer}
 #graph .step-target:focus-visible .step-ink{stroke:#432107;stroke-width:2px}
@@ -1309,10 +1309,10 @@ figure.article-film .film-window video{display:block}
 <p>Watch the right half. About four seconds in, the wrist camera freezes. On the left you can still see the arm back out of the roll, put the cube down and stop.</p>
 <div class="wire-pair">
   <figure><div class="photo"><img id="left-wire" alt="The broken wire hanging from the left wrist, with the loose tip circled." width="480" height="360"><svg viewBox="0 0 480 360" aria-hidden="true"><circle cx="315" cy="189" r="22"/></svg></div><figcaption>Left wrist · broken wire</figcaption></figure>
-  <figure><div class="photo"><img id="right-wire" alt="The black lead stretched tight behind the right camera board midway through an earlier roll." width="568" height="426"><svg viewBox="0 0 568 426" aria-hidden="true"><path d="M309 158 Q382 179 452 199" stroke-dasharray="7 7"/></svg></div><figcaption>Right wrist · cable pulled tight</figcaption></figure>
+  <figure><div class="photo"><img id="right-wire" alt="The black lead stretched tight behind the right camera board midway through an earlier roll." width="568" height="426"><svg viewBox="0 0 568 426" aria-hidden="true"><path d="M309 158 Q382 179 452 199" stroke-dasharray="7 7"/></svg></div><figcaption>Right wrist · taut cable</figcaption></figure>
 </div>
 <p>The left wire had already snapped. The right cable came loose at the camera. I tied both cables back and told Claude to go ahead.</p>
-<figure class="feature"><div data-film="2285" data-label="Solving with table cameras" data-sketch="cat" data-alt="An orange kitten tucks up one front paw and shifts its weight to the other three."></div></figure>
+<figure class="feature"><div data-film="2285" data-label="Using table cameras" data-sketch="cat" data-alt="An orange kitten tucks up one front paw and shifts its weight to the other three."></div></figure>
 <p>It reminded me of a cat favoring one paw. Claude worked out which moves the arms could still make with the cameras they had left. One table camera was enough to find the cube. With both, they could solve it.</p>
 
 <h2 id="room">Generalization and overfitting</h2>
@@ -1416,7 +1416,7 @@ const story={
 155:'Five turns from solved. A much shorter scramble than usual.',
 156:'The other run on the same short scramble. Both are included in the score.',
 173:'First timed solve after the corner turn tests.',
-175:'Both averages cleared the threshold. The retained time came down to 2:10.',
+175:'The arms could turn from a corner grip and start twisting while the fingers closed. The five-attempt average reached 2:10.',
 186:'The first pickup covered eight turns. A second pickup finished the last two in round 1096.',
 187:'Same scramble and ten turns as the previous solve. The older controller used an extra pickup.',
  27:'Three full rounds in a row without a stop. On this one, the arms made 13 turns in five pickups before I moved the setup to another room.',
@@ -1576,10 +1576,10 @@ Object.assign(films,{
 const discoveries=[
  ['lean','Three turns',27,'Watch the hands trade jobs in this early test. By the third clean round in a row, they were doing 13 turns in five pickups.'],
  ['2285','Deeper grip',35,'The left fingers reached 2 mm deeper. Four of these five rounds went cleanly. We changed how we picked scrambles, too.'],
- ['2365','Faster arms',42,'Same scramble, same 13 turns, same five pickups. Claude raised the speed setting from 0.60 to 0.75. That solve went from 6:20 to 4:54.'],
+ ['2365','Faster arms',42,'Same scramble, same 13 turns, same five pickups. Claude raised the speed setting from 0.60 to 0.75. The solve went from 6:20 to 4:54.'],
  ['2510','Fewer pickups',53,'Here’s the funny part. On the same scramble, the arms went from 13 turns in five pickups (4:54) to 15 turns in three (3:52). Two more turns, a minute faster.'],
- ['3091','Regrip',114,'One turn backwards could replace three forwards. A quick regrip kept the cube from creeping up the fingers. Claude also sped up the arms and cut out a warmup.'],
- ['3618','Corner turn',175,'Claude had the right hand turn from the same grip it used to brace a corner. It also started the turn as the fingers closed.']
+ ['3091','Regrip',114,'Claude tried one turn backwards in place of three forwards. Watch the left hand take a fresh grip. The arms also sped up and skipped a warmup.'],
+ ['3618','Corner turn',175,'In this test the right hand turned from the grip it used to brace a corner. Claude also cut the wait between gripping and turning.']
 ];
 // Separate the time of a demonstration from the window that contains the improvement.
 const nearStep={17:0,18:0,24:0,25:0,26:0,27:0,31:1,32:1,33:1,34:1,35:1,37:2,39:2,40:2,41:2,42:2,43:2,49:3,50:3,51:3,52:3,53:3,54:3,55:3,56:3,112:4,113:4,114:4,173:5,174:5,175:5};
@@ -1591,7 +1591,7 @@ function flagSteps(x,y,w,top,B){
    const r=T[n-1],X=x(r),Y=y(mean(r)),lit=j===active;
    const amount=time(mean(r)),short=w<307||byHour&&w<485;
    const labelWidth=(short?38:138)*(dense?.91:1);
-   const level=top+(B-top)*[.14,.25,.36,.47,.58,.69][j];
+   const level=top+(B-top)*[.09,.18,.27,.36,.45,.54][j];
    const tx=Math.min(w-labelWidth-5,X+Math.min(46,w*.058));
    const ty=level;
    const linkX=Math.max(tx+6,Math.min(tx+labelWidth-12,X));
