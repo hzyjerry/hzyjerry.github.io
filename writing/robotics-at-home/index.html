@@ -25,7 +25,7 @@
 <meta name="twitter:image:alt" content="Two white robot grippers and a solved 2×2 Rubik’s Cube with yellow, green and orange faces.">
 <link rel="image_src" href="https://hzyjerry.github.io/writing/images/final.jpg">
 <link rel="alternate" type="application/rss+xml" title="Writing by Jerry He" href="/writing/feed.xml"><link rel="icon" href="/writing/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/writing/style.css?v=forum3"><link rel="stylesheet" href="/writing/field.css"><link rel="stylesheet" href="/writing/motion.css"><link rel="stylesheet" href="/writing/pairs.css"><link rel="stylesheet" href="/writing/viewer.css"><link rel="stylesheet" href="/writing/policy.css"><link rel="stylesheet" href="/writing/reading.css">
-<link rel="stylesheet" href="/writing/robotics-at-home/outline.css?v=hierarchy1"><script defer src="/writing/robotics-at-home/edition.js?v=hierarchy1"></script><script defer src="/writing/perception.js"></script><script defer src="/writing/notes.js"></script><script defer src="/writing/sources.js"></script><script defer src="/writing/field.js"></script><script defer src="/writing/motion.js"></script><script defer src="/writing/discussions.js?v=forum3"></script><script defer src="/writing/examples.js"></script><style>
+<link rel="stylesheet" href="/writing/robotics-at-home/outline.css?v=hierarchy1"><script defer src="/writing/robotics-at-home/edition.js?v=hierarchy1"></script><script defer src="/writing/notes.js"></script><script defer src="/writing/sources.js"></script><script defer src="/writing/field.js"></script><script defer src="/writing/motion.js"></script><script defer src="/writing/discussions.js?v=forum3"></script><script defer src="/writing/examples.js"></script><style>
 #nudge{scroll-margin-top:86px}
 #examples.demonstrations b{font-weight:400}
 #nudge .nudge-player{display:grid;align-items:center;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
@@ -59,6 +59,49 @@
   #nudge .reach-arrow{width:clamp(12px,4vw,19px);margin:0 2px;transform:none}
 }
 @media(pointer:coarse){#nudge .transport,#nudge .transport input,#nudge .transport button{height:44px}#nudge .transport button{width:40px}}
+</style>
+<style>
+#ap-roll{width:100%;max-width:744px;margin:0 auto;padding:12px;box-sizing:border-box;color-scheme:light;background:white;color:#252525;font:400 16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;--rust:#a54405;--ink:#d55c07}
+#ap-roll *{box-sizing:border-box}
+#ap-roll .ap-film{position:relative;aspect-ratio:49/26;overflow:hidden;background:#161718}
+#ap-roll .ap-film video,#ap-roll .ap-drawing{display:block;position:absolute;inset:0;width:100%;height:100%}
+#ap-roll .ap-drawing{pointer-events:none;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#ap-roll [hidden]{display:none!important}
+#ap-roll button{font:inherit;color:inherit;appearance:none;box-shadow:none;border:0;background:transparent;padding:0;margin:0}
+#ap-roll .ap-controls{display:flex;align-items:center;gap:9px;min-height:40px;margin:4px 0 8px;font-size:13px;font-variant-numeric:tabular-nums;color:#686864}
+#ap-roll .ap-play{display:grid;place-items:center;width:30px;height:34px;flex:none;fill:#232322}
+#ap-roll .ap-play svg{display:block;width:20px;height:20px}
+#ap-roll .ap-play:not(.playing) .pause,#ap-roll .ap-play.playing .play{display:none}
+#ap-roll .ap-slider{width:100%;min-width:0;margin:0;height:26px;background:transparent;appearance:none;accent-color:var(--ink)}
+#ap-roll .ap-slider::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--ink) var(--pct,0%),#d5d5d5 var(--pct,0%));height:3px}
+#ap-roll .ap-slider::-webkit-slider-thumb{appearance:none;background:#222;width:12px;height:12px;margin-top:-4.5px;border-radius:50%}
+#ap-roll .ap-slider::-moz-range-track{background:#ccc;height:3px}
+#ap-roll .ap-slider::-moz-range-thumb{background:#222;border:none;width:12px;height:12px;border-radius:50%}
+#ap-roll output{min-width:38px;text-align:right}
+#ap-roll .ap-ink-toggle{display:flex;align-items:center;justify-content:center;gap:5px;min-width:54px;height:34px;flex:none;color:#686864}
+#ap-roll .ap-ink-toggle svg{display:block;width:17px;height:17px}
+#ap-roll .ap-ink-toggle[aria-pressed=true]{color:var(--rust)}
+#ap-roll .ap-ink-toggle[aria-pressed=false] svg{opacity:.4}
+#ap-roll .ap-sequence{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;--ring:clamp(34px,6.6vw,48px)}
+#ap-roll .ap-step{position:relative;display:grid;align-content:start;justify-items:center;gap:3px;color:#41413d;min-width:0;font-size:clamp(13px,2.4vw,17px);line-height:1.28;text-align:center}
+#ap-roll .ap-step svg{width:var(--ring);height:var(--ring);margin-bottom:4px}
+#ap-roll .ap-step circle{fill:#fbfbfa;stroke:#cfcec8;stroke-width:1.5}
+#ap-roll .ap-step[aria-current]{color:var(--rust)}
+#ap-roll .ap-step[aria-current] circle{fill:#fff5eb;stroke:var(--ink);stroke-width:2.4}
+#ap-roll .ap-step:hover circle{stroke:var(--ink)}
+#ap-roll .ap-step small{display:block;font-size:clamp(11px,2vw,14px);color:#70716d}
+#ap-roll .ap-step:not(:last-child)::after{content:"";position:absolute;top:calc(var(--ring)/2 - 4px);left:calc(50% + var(--ring)/2 + 2px);width:calc(100% - var(--ring) - 5px);height:9px;background:#a9a9a3;clip-path:polygon(0 41%,calc(100% - 6px) 41%,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,calc(100% - 6px) 59%,0 59%);pointer-events:none}
+@media (max-width:540px){#ap-roll{padding:7px}#ap-roll .ap-step small{display:none}#ap-roll .ap-controls{gap:6px;margin:1px 0 5px}#ap-roll .ap-step{font-size:clamp(12px,3.45vw,15px)}}
+@media (pointer:coarse){#ap-roll .ap-play,#ap-roll .ap-slider,#ap-roll .ap-ink-toggle{height:44px}#ap-roll .ap-play{width:44px}}
+
+#ap-roll{margin:24px 0 32px;padding:0}#handoff img{display:block;width:100%;height:auto}
+#coding-transfer{scroll-margin-top:84px}
+#note-claude-approval{width:min(314px,calc(100vw - 24px));padding:8px}
+#note-claude-approval a{display:block;padding:0;border:0}
+#note-claude-approval img{display:block;width:100%;height:auto;aspect-ratio:23/15}
+#note-claude-approval a span{display:block;padding:7px 5px 2px;line-height:1.38;text-align:center;text-wrap:balance}
+#note-claude-approval a:focus-visible span,#note-claude-approval a:hover span{color:var(--accent)}
+#ap-roll .ap-film video,#ap-roll .ap-slider{cursor:pointer}
 </style>
 </head>
 <body id="top" data-post="cube"><div class="frame">
@@ -173,7 +216,117 @@
 <p>It reminded me of <a href="https://www.youtube.com/watch?v=LgaFkWCtSGU&amp;t=56s">Russ Tedrake’s 2019 dishwasher demo at TRI</a>. A few lines of code might be enough to slip a finger under the rim of a plate and scoop it up. I’d always assumed it took a seasoned roboticist to anticipate the edge cases and write the recoveries by hand.</p>
 <h3 id="perception">Active perception</h3>
 <p>Sometimes the robot needs a better look at the cube before it starts or before it can tell whether it’s done. The policy the agent wrote can roll the whole cube to inspect another face without twisting either layer.</p>
-<figure class="perception-film"><div class="clip"><video muted controls playsinline preload="none" aria-label="Two table cameras and the right wrist during the verification roll" poster="/writing/images/verification.jpg" src="/writing/films/verification.mp4" ></video></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 644 98" class="mechanics perception-graph" role="img" aria-label="If two readings fit, roll without twisting a layer. Check again and stop if solved."><defs><marker id="readArrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#aaa9a3"/></marker></defs><g class="sense" data-cue="0"><g transform="translate(73 24)"><circle r="20"/><g transform="translate(0 0) scale(0.48)"><g transform="rotate(0)"><path d="M-19 0H19V19H-19ZM0 0V19" fill="#f3f2ef" stroke="#555550" stroke-width="1.6"/><g transform="translate(0 0)"><path d="M-19 0H19V-19H-19ZM0 0V-19" fill="#ffe1bd" stroke="#b45510" stroke-width="1.6"/></g></g><path d="M-34 23H34" stroke="#97968e" stroke-width="2"/></g></g><text class="sense-name" x="73" y="68" text-anchor="middle">Read stickers</text><text class="sense-note" x="73" y="89" text-anchor="middle">Two possible readings</text></g><path d="M94 24H227" marker-end="url(#readArrow)" stroke="#aaa9a3" stroke-width="2"/><g class="sense" data-cue="3.06"><g transform="translate(249 24)"><circle r="20"/><g transform="translate(0 0) scale(0.5)"><g transform="rotate(-53)"><path d="M-19 0H19V19H-19ZM0 0V19" fill="#f3f2ef" stroke="#555550" stroke-width="1.6"/><g transform="translate(0 0)"><path d="M-19 0H19V-19H-19ZM0 0V-19" fill="#ffe1bd" stroke="#b45510" stroke-width="1.6"/></g><path d="M-24 -4V-25H24V-4M0 -25V-36" stroke-width="5.5" class="claw"/></g></g></g><text class="sense-name" x="249" y="68" text-anchor="middle">Roll the cube</text><text class="sense-note" x="249" y="89" text-anchor="middle">Expose a new face</text></g><path d="M270 24H405" marker-end="url(#readArrow)" stroke="#aaa9a3" stroke-width="2"/><g class="sense" data-cue="7.48"><g transform="translate(427 24)"><circle r="20"/><g transform="translate(0 0) scale(0.48)"><g transform="rotate(-90)"><path d="M-19 0H19V19H-19ZM0 0V19" fill="#f3f2ef" stroke="#555550" stroke-width="1.6"/><g transform="translate(0 0)"><path d="M-19 0H19V-19H-19ZM0 0V-19" fill="#ffe1bd" stroke="#b45510" stroke-width="1.6"/></g></g><path d="M-34 23H34" stroke="#97968e" stroke-width="2"/></g></g><text class="sense-name" x="427" y="68" text-anchor="middle">Read again</text><text class="sense-note" x="427" y="89" text-anchor="middle">One clear match</text></g><path d="M448 24H567" marker-end="url(#readArrow)" stroke="#aaa9a3" stroke-width="2"/><g class="sense" data-cue="8.87"><g transform="translate(589 24)"><circle r="20"/><path d="M-9 0l6 6 12-13" stroke="#484a48" stroke-width="3" fill="none"/></g><text class="sense-name" x="589" y="68" text-anchor="middle">Solved</text><text class="sense-note" x="589" y="89" text-anchor="middle">Stop</text></g></svg></figure>
+<figure id="ap-roll" aria-label="Active perception. Two table cameras and the wrist camera show the robot rolling an already solved cube to check another face.">
+  <div class="ap-film">
+    <video controls muted playsinline preload="metadata" poster="/writing/images/verification-start.jpg" src="/writing/films/verification.mp4" aria-label="The robot rolls the whole cube. A second look confirms it is solved."></video>
+    <svg class="ap-drawing" viewBox="0 0 352 187" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <path id="ap-why" d="M-4.5 -4.6C-4.3 -11 6 -11 5 -5C4.5 -1 .1 -2 .1 2M.2 6.4L.2 6.8"/>
+        <path id="ap-overhead-ink" d="M0 0"/>
+        <path id="ap-wrist-ink" d="M0 0"/>
+        <g id="ap-iris">
+          <ellipse rx="3.7" ry="5.1" fill="#201d1b"/>
+          <circle cx="-1" cy="-2.3" r="1.35" fill="#fff"/>
+          <circle cx="1.1" cy="1.9" r=".7" fill="#ffd888"/>
+        </g>
+        <path id="ap-yes" d="M-8 0L-2.8 5.2Q2.5 -2 9 -7.5" pathLength="1"/>
+        <path id="ap-brackets" d="M0 0"/>
+        <path id="ap-beam" d="M0 0"/>
+      </defs>
+      <g id="ap-look" transform="translate(170 62) rotate(-5)" opacity="0">
+        <g id="ap-eyes">
+          <g stroke="#1b1715" stroke-width="1.2" fill="#fffdf3">
+            <ellipse cx="-7.4" cy="0" rx="7.1" ry="9.8"/>
+            <ellipse cx="7.1" cy=".1" rx="7.1" ry="9.6"/>
+          </g>
+          <g id="ap-gaze">
+            <use href="#ap-iris" x="-7.4"/>
+            <use href="#ap-iris" x="7.1"/>
+          </g>
+        </g>
+        <path id="ap-smile" d="M-13 1Q-8 -8 -3 0M2 0Q7 -8 12 1" stroke="#fffae9" stroke-width="2.45" opacity="0"/>
+      </g>
+      <g id="ap-doubt" opacity="0" transform="translate(308 63) rotate(9)">
+        <use href="#ap-why" stroke="#211b13" stroke-width="4.2"/>
+        <use href="#ap-why" stroke="#ffcf76" stroke-width="2.45"/>
+      </g>
+      <g id="ap-turn" opacity="0">
+        <use href="#ap-overhead-ink" stroke="#302012" stroke-width="3.1" opacity=".68"/>
+        <use href="#ap-overhead-ink" stroke="#ffd484" stroke-width="1.65"/>
+      </g>
+      <g id="ap-wrist" opacity="0">
+        <use href="#ap-wrist-ink" stroke="#251b11" stroke-width="4" opacity=".66"/>
+        <use href="#ap-wrist-ink" stroke="#ffd484" stroke-width="2.05"/>
+      </g>
+      <g id="ap-aim" opacity="0">
+        <g id="ap-scan" opacity="0">
+          <use href="#ap-beam" stroke="#ffb443" stroke-width="5" opacity=".21"/>
+          <use href="#ap-beam" stroke="#ffe3a4" stroke-width="1.65"/>
+        </g>
+        <use href="#ap-brackets" stroke="#2d231c" stroke-width="3" opacity=".62"/>
+        <use href="#ap-brackets" stroke="#ffdb94" stroke-width="1.65"/>
+      </g>
+      <g id="ap-ok" opacity="0" transform="translate(306 62) rotate(-6)">
+        <use href="#ap-yes" stroke="#211b13" stroke-width="4.1"/>
+        <use href="#ap-yes" stroke="#ffcf76" stroke-width="2.25"/>
+      </g>
+    </svg>
+  </div>
+  <div class="ap-controls">
+    <button class="ap-play" type="button" aria-label="Play the verification roll">
+      <svg viewBox="0 0 22 22" aria-hidden="true"><path class="play" d="M6 3 19 11 6 19Z"/><path class="pause" d="M5 4h4v14H5zM13 4h4v14h-4z"/></svg>
+    </button>
+    <input class="ap-slider" aria-label="Video time in seconds" type="range" min="0" max="9.467" step="0.01" value="0">
+    <output aria-hidden="true">0.0 s</output>
+    <button class="ap-ink-toggle" type="button" aria-label="Animated highlights" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M10 2Q11.5 11 19 12Q11.5 13 10 22Q8.5 13 1 12Q8.5 11 10 2M19 0Q19.5 5 24 5.5Q19.5 6 19 11Q18.5 6 14 5.5Q18.5 5 19 0M19 15Q19.5 18.5 23 19Q19.5 19.5 19 23Q18.5 19.5 15 19Q18.5 18.5 19 15"/>
+      </svg>
+      <span>Ink</span>
+    </button>
+  </div>
+  <div class="ap-sequence" role="group" aria-label="Jump to a step in the verification roll">
+    <button type="button" class="ap-step" data-cue="0" aria-current="step">
+      <svg viewBox="-24 -24 48 48" aria-hidden="true">
+        <defs>
+          <g id="ap-piece" stroke-width="1.15">
+            <path d="M-10 0H10V10H-10ZM0 0V10" fill="#f3f2ef" stroke="#555550"/>
+            <path d="M-10 0H10V-10H-10ZM0 0V-10" fill="#ffe1bd" stroke="#b45510"/>
+          </g>
+        </defs>
+        <circle r="21.5"/>
+        <use href="#ap-piece"/>
+        <path d="M-14 12H14" stroke="#94958e" stroke-width="1.35"/>
+      </svg>
+      <span>Read stickers</span><small>Two possible readings</small>
+    </button>
+    <button type="button" class="ap-step" data-cue="3.06">
+      <svg viewBox="-24 -24 48 48" aria-hidden="true">
+        <circle r="21.5"/>
+        <g transform="rotate(-53) scale(.89)">
+          <use href="#ap-piece"/>
+          <path d="M-13 -2V-13H13V-2M0 -13V-19" stroke="#474945" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        </g>
+      </svg>
+      <span>Roll the cube</span><small>Expose a new face</small>
+    </button>
+    <button type="button" class="ap-step" data-cue="7.48">
+      <svg viewBox="-24 -24 48 48" aria-hidden="true">
+        <circle r="21.5"/>
+        <use href="#ap-piece" transform="rotate(-90)"/>
+        <path d="M-14 12H14" stroke="#94958e" stroke-width="1.35"/>
+      </svg>
+      <span>Read again</span><small>One clear match</small>
+    </button>
+    <button type="button" class="ap-step" data-cue="8.87">
+      <svg viewBox="-24 -24 48 48" aria-hidden="true">
+        <circle r="21.5"/>
+        <path d="M-10 0L-3 7L11 -9" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+      <span>Solved</span><small>Stop</small>
+    </button>
+  </div>
+</figure>
 <h3 id="setup">Setting up at home</h3>
 <p>The agent read the manuals and walked me through connecting a Raspberry Pi 5 to my Mac mini over Wi-Fi. I plugged the arms and four cameras into the Pi. The agent wrote a viewer so I could see all four feeds on my phone. I then set up a VPN with Tailscale so I could check in on the robots from outside the house.</p>
 <figure class="saved-viewer">
@@ -241,7 +394,9 @@
 <p>I’d like to work backwards from those failures. He et al. tuned the simulated fingers in <a href="#paper-viral">VIRAL</a> to match a real grasp. In <a href="#paper-simopt">SimOpt</a>, a robot pushed so hard on a drawer handle that its own gripper opened. <a href="https://arxiv.org/pdf/1810.05687#page=6">Chebotar et al.</a> used the real attempts to tune the simulator and retrained the policy.</p>
 <p>In a similar experiment with a door, <a href="#paper-droid">Tsai et al.</a> used a single human demonstration to tune the simulator. The success rate on the real door went from 20% to 80%. In simulation both policies scored 100%.</p>
 <h2 id="general">How do we unlock general robot capabilities?</h2>
-<p>The world has seen what language models can do in 3D. With GPT-6.3 Astra and Blender, people have recreated <a href="https://x.com/Khazix0918/status/2132275712455540912">Beijing’s Old Summer Palace (圆明园)</a>, <a href="https://x.com/sharifshameem/status/2131470229683548483">San Francisco’s Sutro Baths</a> and <a href="https://sagrada.krish.sh/">144 years of construction at the Sagrada Família</a>. <strong>My thesis is that 3D reasoning will take us about as far in robotics as math took us in programming.</strong> It’s impressive, but it’s only a first step. Back in the spring of 2025, <a href="#paper-ace">Chen et al.</a> and <a href="#paper-intuitor">Zhao et al.</a> showed that an extra round of training on math alone could make models noticeably better at coding. I remember how remarkable that felt. That summer, OpenAI’s <a href="https://x.com/alexwei_/status/1954966393419599962">Math Olympiad model</a> helped its team <a href="https://x.com/SherylHsu02/status/1954966109851119921">earn a gold-level score at the International Olympiad in Informatics</a>. Only later did I appreciate how much work it took to get from competitive programming to an agent like <a href="https://www.anthropic.com/news/claude-opus-4-6">Opus 4.6</a> that I can trust with my own messy codebase.</p>
+<p>The world has seen what language models can do in 3D. With GPT-6.3 Astra and Blender, people have recreated <a href="https://x.com/Khazix0918/status/2132275712455540912">Beijing’s Old Summer Palace (圆明园)</a>, <a href="https://x.com/sharifshameem/status/2131470229683548483">San Francisco’s Sutro Baths</a> and <a href="https://sagrada.krish.sh/">144 years of construction at the Sagrada Família</a>. <strong>My thesis is that 3D reasoning will take us about as far in robotics as math took us in programming.</strong> It’s impressive, but it’s only a first step.</p>
+<p id="coding-transfer">In spring 2025, <a href="#paper-ace">Chen et al.</a> and <a href="#paper-intuitor">Zhao et al.</a> showed that extra training on math alone could make models better at coding. I remember how remarkable it felt that summer when OpenAI <a href="https://x.com/SherylHsu02/status/1954966109851119921" aria-label="achieved IOI gold (gold-level score in the International Olympiad in Informatics online AI track)">achieved IOI gold</a> by scaling the approach. Yet it took a lot more work to get from there to Opus 4.6, a coding agent I <span class="refwrap claude-approval"><button type="button" class="note-trigger" aria-expanded="false" aria-controls="note-claude-approval">trust</button><span class="refpanel" id="note-claude-approval" role="group" aria-label="How I review Claude’s requests" hidden><a href="https://tenor.com/view/typing-fast-jim-carrey-gif-5315333" target="_blank" rel="noreferrer"><img src="https://media1.tenor.com/m/tzFw_oW3F8wAAAAd/typing-fast.gif" width="460" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Jim Carrey’s hands fly across a keyboard."><span>Me carefully reviewing every permission request from Claude.</span></a></span></span> to edit critical files in my messy codebase.</p>
+<figure id="handoff"><img width="1774" height="887" alt="Math passes a pencil to Code. A robot gripper just catches a physical puzzle cube from Blender." loading="lazy" decoding="async" src="/writing/images/math-to-code-blender-to-robotics.png"></figure>
 <p>What made the difference, I think, was reinforcement learning on codebases with all their real-world complexity. <a href="#paper-sweagent">SWE-agent</a> tackled <a href="#paper-swe">GitHub issues</a>. <a href="https://www.together.ai/blog/deepswe">DeepSWE</a> trained on 4,500 tasks. Today’s frontier models can train on <a href="https://arxiv.org/abs/2602.02361">orders of magnitude more tasks and environments</a>.</p>
 <table class="transfer" aria-label="Two timelines for language models in software and robotics">
 <thead>
@@ -458,5 +613,212 @@
   reduce.addEventListener?.('change',()=>{held=reduce.matches;sync()});
   icon()
 })();
+</script>
+<script>
+(() => {
+  const root = document.getElementById('ap-roll')
+  const get = selector => root.querySelector(selector)
+  const video = get('video'), drawing = get('.ap-drawing')
+  const play = get('.ap-play'), ink = get('.ap-ink-toggle')
+  const slider = get('.ap-slider'), time = get('output')
+  const steps = Array.from(root.querySelectorAll('.ap-step'))
+  const nodes = Object.fromEntries(Array.from(drawing.querySelectorAll('[id]'), n => [n.id.slice(3),n]))
+  const attr = (key, name, value) => nodes[key].setAttribute(name, value)
+  const clamp = v => Math.min(1, Math.max(0, v))
+  const progress = (v, a, b) => clamp((v - a) / (b - a))
+  function ease(v,a,b) {
+    const p = progress(v,a,b)
+    return p*p*(3-2*p)
+  }
+  function track(t, keyframes) {
+    let n=1
+    while (n < keyframes.length-1 && keyframes[n][0]<t) n++
+    const a=keyframes[n-1], b=keyframes[n], p=progress(t,a[0],b[0])
+    return a.slice(1).map((v,i)=>v+(b[i+1]-v)*p)
+  }
+  const redCorners = [
+    [7.35,261,70,281,54,280,107,259,124],
+    [7.55,259,67,283,55,280,106,258,126],
+    [7.84,253,67,284,52,282,104,252,121],
+    [8.15,246,57,284,44,281,99,246,116],
+    [8.35,242,52,284,41,282,94,241,110],
+    [8.54,239,47,285,39,284,90,239,102],
+    [8.75,237,45,284,38,283,88,237,99],
+    [9.45,236,44,284,38,283,87,236,98]
+  ]
+  const firstLook = [
+    [1.39,206,49,281,46,287,129,211,138],
+    [1.57,208,50,285,46,290,128,213,139],
+    [1.86,209,50,286,48,300,150,212,159],
+    [2.15,213,54,292,53,300,158,214,168],
+    [2.55,212,54,289,53,297,157,209,167],
+    [2.87,208,51,287,50,296,156,207,166]
+  ]
+  // Draw the same fraction of each arc, with the tip tangent to the stroke.
+  const overheadArc = [[-16,3],[-20,-18],[10,-24],[16,-1]]
+  const wristArc = [[-56,0],[-46,-49],[38,-56],[56,-5]]
+  function drawArrow(id,[a,b,c,d],p,length) {
+    const mix=(u,v)=>[u[0]+(v[0]-u[0])*p,u[1]+(v[1]-u[1])*p]
+    const ab=mix(a,b), bc=mix(b,c), cd=mix(c,d)
+    const left=mix(ab,bc), right=mix(bc,cd), tip=mix(left,right)
+    const theta=Math.atan2(right[1]-left[1],right[0]-left[0])
+    const size=length*ease(p,0,.12)
+    const end=angle=>[tip[0]-size*Math.cos(theta+angle),tip[1]-size*Math.sin(theta+angle)]
+    attr(id,'d','M'+a+'C'+ab+' '+left+' '+tip+'M'+end(-.59)+'L'+tip+' '+end(.59))
+  }
+  function animate(t) {
+    const fade = (start,up,down,end) => ease(t,start,up)*(1-ease(t,down,end))
+    attr('doubt','opacity',(.62+.24*ease(t,0,.44))*(1-ease(t,1.08,1.45)))
+    const look=1-ease(t,1.65,2.04)+ease(t,7.56,7.96)
+    attr('look','opacity',.93*look)
+    if(look>0) {
+      const smile=ease(t,8.88,9.06)
+      const blink=fade(.73,.82,.85,.96)
+      const dy=t<3 ? -1.85+3.84*ease(t,.52,1.61) : 1.7-1.3*ease(t,7.8,8.58)
+      attr('gaze','transform','translate(2.28 '+dy+')')
+      attr('eyes','transform','scale(1 '+(1-.94*blink-.86*smile)+')')
+      attr('eyes','opacity',1-smile)
+      attr('smile','opacity',smile)
+    }
+    const first = t<3
+    const focus = first ? fade(1.48,1.83,2.39,2.79) : fade(7.55,7.87,8.53,8.88)
+    attr('aim','opacity',.81*focus)
+    const scan = first ? progress(t,1.58,2.68) : progress(t,7.65,8.78)
+    attr('scan','opacity',ease(scan,0,.13)*(1-ease(scan,.87,1)))
+    if(focus>0) {
+      const points = track(t,first ? firstLook : redCorners)
+      const corners = [0,2,4,6].map(i=>points.slice(i,i+2))
+      function leg(a,b) {
+        const dx=b[0]-a[0],dy=b[1]-a[1]
+        const f = Math.min(.22,(first?9:7)/Math.hypot(dx,dy))
+        return (a[0]+dx*f)+' '+(a[1]+dy*f)
+      }
+      const shape = corners.map((a,i)=>
+        'M'+leg(a,corners[(i+3)%4])+'L'+a.join(' ')+'L'+leg(a,corners[(i+1)%4])
+      ).join(' ')
+      attr('brackets','d',shape)
+      // Sweep along the two projected edges of the face being read.
+      const depth=.07+.86*scan
+      const edge=(top,bottom)=>top.map((v,i)=>v+(bottom[i]-v)*depth)
+      const left=edge(corners[0],corners[3]),right=edge(corners[1],corners[2])
+      const inset=Math.min(.12,3/Math.hypot(right[0]-left[0],right[1]-left[1]))
+      const along=f=>left.map((v,i)=>v+(right[i]-v)*f).join(' ')
+      attr('beam','d','M'+along(inset)+'L'+along(1-inset))
+    }
+    const arc=fade(3.75,4.09,5.73,6.18)
+    attr('turn','opacity',.92*arc)
+    attr('wrist','opacity',.91*arc)
+    if(arc>0) {
+      const [x,y]=track(t,[[3.7,75,35],[4.2,74,34],[4.85,76,40],[5.52,78,41],[6.15,79,40]])
+      attr('turn','transform','translate('+x+' '+y+')')
+      attr('wrist','transform','translate(251 73)')
+      const p=ease(t,3.72,5.24)
+      drawArrow('overhead-ink',overheadArc,p,6.35)
+      drawArrow('wrist-ink',wristArc,p,10.6)
+    }
+    attr('ok','opacity',.9*ease(t,8.87,9.06))
+    attr('ok','stroke-dasharray',ease(t,8.87,9.18)+' 1.05')
+  }
+  let frame=0, timer=0, state=-1, inkOn=true, holding=false, inView=true
+  let wantsPlay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  let duration=9.467
+  video.controls=false
+  video.muted=true
+  const playing = () => holding || (!video.paused && !video.ended)
+  function render(t=video.currentTime) {
+    const next=steps.reduce((i,b,j)=>t+.0001>=Number(b.dataset.cue)? j : i,0)
+    if (state!==next) {
+      steps.forEach((b,i)=>i===next ? b.setAttribute('aria-current','step') : b.removeAttribute('aria-current'))
+      state=next
+    }
+    if(inkOn) animate(t)
+    slider.value=String(t)
+    slider.style.setProperty('--pct',100*clamp(t/duration)+'%')
+    time.textContent=t.toFixed(1)+' s'
+    play.classList.toggle('playing',playing())
+    play.setAttribute('aria-label',playing()?'Pause the verification roll':'Play the verification roll')
+  }
+  function stopFrame() {
+    cancelAnimationFrame(frame)
+    frame=0
+  }
+  function tick() {
+    frame=0
+    render()
+    if(!video.paused && !video.ended && inView && !document.hidden) frame=requestAnimationFrame(tick)
+  }
+  function clearHold() {
+    clearTimeout(timer)
+    holding=false
+  }
+  function pause() {
+    clearHold()
+    video.pause()
+    stopFrame()
+    render()
+  }
+  function start() {
+    if(!inView || document.hidden || !wantsPlay) return
+    clearHold()
+    if(video.ended || video.currentTime>=duration-.003) video.currentTime=0
+    video.play().catch(()=>{render()})
+  }
+  function setInk(on) {
+    inkOn=on
+    ink.setAttribute('aria-pressed',String(on))
+    drawing.style.visibility=on?'visible':'hidden'
+    render()
+  }
+  function toggle() {
+    wantsPlay=!playing()
+    if(wantsPlay) start()
+    else pause()
+  }
+  video.addEventListener('loadedmetadata',()=>{
+    if(Number.isFinite(video.duration) && video.duration>0) duration=video.duration
+    slider.max=String(duration)
+    render()
+  })
+  video.addEventListener('playing',()=>{stopFrame();tick()})
+  video.addEventListener('pause',()=>{stopFrame();render()})
+  video.addEventListener('seeked',()=>render())
+  video.addEventListener('ended',()=>{
+    stopFrame()
+    if(!wantsPlay || !inView || document.hidden) { render();return }
+    holding=true
+    render(duration)
+    timer=setTimeout(start,1100)
+  })
+  play.addEventListener('click',toggle)
+  video.addEventListener('click',toggle)
+  ink.addEventListener('click',()=>{setInk(!inkOn)})
+  const stills=[2.08,5.30,8.20,9.25]
+  steps.forEach((step,index)=>step.addEventListener('click',()=>{
+    const when=wantsPlay ? Number(step.dataset.cue) : stills[index]
+    clearHold()
+    video.currentTime=when
+    render(when)
+    if(wantsPlay) start()
+  }))
+  slider.addEventListener('input',()=>{
+    const when=Number(slider.value)
+    wantsPlay=false
+    pause()
+    video.currentTime=when
+    render(when)
+  })
+  function visible() {
+    if (document.hidden || !inView) pause()
+    else if(wantsPlay) start()
+  }
+  document.addEventListener('visibilitychange',visible)
+  render()
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(entries=>{
+      inView=entries[0].isIntersecting
+      visible()
+    },{threshold:.08}).observe(root)
+  } else visible()
+})()
 </script>
 </body></html>
