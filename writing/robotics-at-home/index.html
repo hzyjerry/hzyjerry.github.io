@@ -95,7 +95,7 @@
 @media (pointer:coarse){#ap-roll .ap-play,#ap-roll .ap-slider,#ap-roll .ap-ink-toggle{height:44px}#ap-roll .ap-play{width:44px}}
 
 #ap-roll{margin:24px 0 32px;padding:0}#handoff img{display:block;width:100%;height:auto}
-#coding-transfer{scroll-margin-top:84px}
+#coding-transfer,#plan-and-code{scroll-margin-top:84px}
 #note-claude-approval{width:min(314px,calc(100vw - 24px));padding:8px}
 #note-claude-approval a{display:block;padding:0;border:0}
 #note-claude-approval img{display:block;width:100%;height:auto;aspect-ratio:23/15}
@@ -362,7 +362,7 @@
        <p class="move-note" aria-live="polite"></p>
        <div class="code-label">Pseudocode</div>
        <pre class="live-code"><code></code></pre></figure>
-<p>The agent can revise both the plan and the code behind each move. <a href="#paper-cap">Liang et al.</a> showed how to compose skills in code. <a href="#paper-gap">Chen et al.</a> let agents revise the graph and tune the skills. When my cube landed against the base of an arm, the agent wrote a new primitive to drag it into reach with one finger. That’s <a href="#paper-pregrasp">nonprehensile manipulation</a>. If the finger missed, the agent could go back into the controller and change where it landed.</p>
+<p id="plan-and-code">The agent can revise both the <span class="refwrap"><button type="button" class="note-trigger" aria-expanded="false" aria-controls="note-plan-code">plan and the code</button><span class="refpanel" role="group" aria-label="Papers on planning and robot code" id="note-plan-code" hidden><a href="https://code-as-policies.github.io/" target="_blank" rel="noreferrer"><b>Code as Policies</b><span>Liang et al. use language models to write code that combines robot skills.</span></a><a href="https://arxiv.org/abs/2607.05369" target="_blank" rel="noreferrer"><b>Graph-as-Policy</b><span>Chen et al. use simulation to revise the graph of robot skills and tune their parameters.</span></a></span></span> behind each move. When my cube landed against the base of an arm, the agent wrote a new primitive to drag it into reach with one finger. In robotics, this is often called <a href="#paper-pregrasp">nonprehensile manipulation</a>. It’s a beautiful concept and below are four of my favorite examples, each of which is worth a top conference paper acceptance for a grad student in robotics.</p>
 <figure id="examples" class="demonstrations" aria-label="Four ways to use contact in manipulation"><a href="https://www.youtube.com/watch?v=v8v1mNRLYkY" data-film="v8v1mNRLYkY" data-seconds="0" rel="noopener noreferrer" target="_blank">
         <span class="thumb"><img alt="" loading="lazy" referrerpolicy="no-referrer" src="https://i.ytimg.com/vi/v8v1mNRLYkY/hqdefault.jpg"><span aria-hidden="true">▶</span></span>
         <b>Push to grasp</b><small>Dogar et al.</small></a><a href="https://www.youtube.com/watch?v=XqRczI4Fepk" data-film="XqRczI4Fepk" data-seconds="0" rel="noopener noreferrer" target="_blank">
@@ -372,8 +372,7 @@
         <b>Load a dishwasher</b><small>Toyota Research Institute</small></a><a href="https://www.youtube.com/watch?v=nog-fOgFKdc" data-film="nog-fOgFKdc" data-seconds="0" rel="noopener noreferrer" target="_blank">
         <span class="thumb"><img alt="" loading="lazy" referrerpolicy="no-referrer" src="https://i.ytimg.com/vi/nog-fOgFKdc/hqdefault.jpg"><span aria-hidden="true">▶</span></span>
         <b>Brace and pull</b><small>Grannen et al.</small></a></figure>
-<p><a href="#paper-push">Dogar et al.</a> push to get a better grasp. In <a href="https://manipulation.mit.edu/force.html">Russ Tedrake’s kitchen example</a>, his daughter Maya frees a box with a utensil. <a href="https://www.youtube.com/watch?v=LgaFkWCtSGU&amp;t=56s">TRI’s robot</a> lets a dish rack guide a plate. <a href="#paper-contact">Posa et al.</a> show how to plan motions that use contact. For bimanual manipulation, <a href="#paper-buds">Grannen et al.</a> show that one hand pins a jacket next to the zipper while the other pulls.</p>
-<p id="chaining"><strong>What is beautiful about these agentic primitives</strong> is that they can be chained and combined to produce higher levels of abstraction. With capable coding agents, instead of grad students sweating nights and days, very complex and dexterous maneuvers seem no longer out of reach.</p>
+<p id="chaining"><strong>What is beautiful about these agentic primitives</strong> is that they can be chained to produce higher levels of abstraction. With capable coding agents, we enter the industrial age of robotic programming — instead of grad students sweating nights and days to create primitives, we can now have agents evolve them just like software. Things like this give me hope that we are quickly approaching complex and dexterous manipulations at industrial scale.</p>
 <h2 id="air">What’s limited</h2>
 <p>On my desk the cube kept slipping out of the gripper or landing with its layers crooked. <strong>I was surprised by how rarely either happened in simulation.</strong> I’m still working on both.</p>
 <h3 id="drops">First, the robot drops the cube a lot</h3>
