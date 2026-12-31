@@ -1628,7 +1628,7 @@ function showRecording(video,mini=false) {
 const filmURLCache=new Map();
 function filmURL(key){
  const file=media[key].mp4;
- if(!file.startsWith('data:'))return file;
+ if(!file.startsWith('data:'))return filmURLCache.get(key)||file;
  if(!filmURLCache.has(key)){
    const bin=atob(file.slice(file.indexOf(',')+1));
    const bytes=new Uint8Array(bin.length);
@@ -1638,6 +1638,34 @@ function filmURL(key){
  return filmURLCache.get(key);
 }
 
+// A single small recording can appear in three places. Share the complete file
+// so paused offscreen players never hold up a new row of media range requests.
+const clipLoads=new Map();
+function prepareClip(v){
+ if(v.hasAttribute('src'))return;
+ const k=v.dataset.clip,file=media[k].mp4;
+ if(file.startsWith('data:')||filmURLCache.has(k)||!window.fetch||!window.URL?.createObjectURL){
+   v.src=filmURLCache.get(k)||filmURL(k);
+   return
+ }
+ if(!clipLoads.has(k)){
+   const req=fetch(file).then(async response=>{
+     if(!response.ok||response.status!==200)throw Error('Incomplete clip');
+     const fileBlob=await response.blob();
+     if(!fileBlob.size||!fileBlob.type.startsWith('video/'))throw Error('Unexpected media');
+     const url=URL.createObjectURL(fileBlob);
+     filmURLCache.set(k,url);
+     return url
+   }).catch(()=>file).finally(()=>clipLoads.delete(k));
+   clipLoads.set(k,req)
+ }
+ return clipLoads.get(k).then(url=>{if(!v.hasAttribute('src'))v.src=url})
+}
+async function playInline(v){
+ const load=prepareClip(v);
+ if(load)await load;
+ if(v.autoplay&&v.paused&&!document.hidden&&!watch.open)await v.play()
+}
 function markCable(v){
  const host=v.parentElement;
  host.style.position='relative';
@@ -1678,8 +1706,7 @@ function refreshCuts(){
    const allow=(visibleCuts.has(v)||v===featuredVideo&&visibleCuts.has(windowShot))&&!clipsPaused&&!document.hidden&&!watch.open;
    v.autoplay=allow;
    if(!allow){v.pause();continue}
-   if(!v.hasAttribute('src'))v.src=filmURL(v.dataset.clip);
-   if(v.paused)v.play().then(()=>v.closest('.cut').classList.remove('blocked')).catch(error=>{
+   if(v.paused)playInline(v).then(()=>v.closest('.cut').classList.remove('blocked')).catch(error=>{
      if(error.name==='NotAllowedError'&&revision===clipRevision){
        v.closest('.cut').classList.add('blocked');
      }
@@ -1702,7 +1729,7 @@ function mountCards(){
    card.innerHTML='<span class="reel"><video muted playsinline loop preload="none" aria-hidden="true" data-clip="'+key+'"></video></span><span class="name">'+title+'</span>';
    const v=card.querySelector('video');
    v.muted=true;v.defaultMuted=true;v.playsInline=true;v.poster=media[key].jpg;showRecording(v,true);
-   card.onclick=()=>setEvent(i);
+   card.onclick=()=>{if(card.classList.contains('blocked'))clipsPaused=false;setEvent(i)};
    root.append(card);
    if(observer)observer.observe(v);else visibleCuts.add(v);
  });
@@ -2416,7 +2443,7 @@ function setupArticleFilms(){
     v.dataset.clip=key;
     return v
   }
-  function source(v){if(!v.hasAttribute('src'))v.src=filmURL(v.dataset.clip)}
+  function source(v){return prepareClip(v)}
   function stop(v){v.autoplay=false;if(!v.paused)v.pause()}
   for(const box of $$('.feature').filter(f=>f.querySelector('[data-film]'))){
     const slots=[...box.querySelectorAll('[data-film]')],first=slots[0],title=films[first.dataset.film][0];
@@ -2514,8 +2541,8 @@ function setupArticleFilms(){
       const ticket=++generation;
       for(const v of clips){
         if(v.ended&&v!==clock)continue;
-        source(v);v.autoplay=true;
-        v.play().catch(err=>{
+        v.autoplay=true;
+        playInline(v).catch(err=>{
           if(ticket!==generation)return;
           paused=true;pause();
           if(err.name==='NotSupportedError'){v.controls=true;v.onclick=null}
@@ -2560,8 +2587,8 @@ function setupArticleFilms(){
       btn.classList.toggle('held',hold);
       btn.setAttribute('aria-label',(hold?'Play ':'Pause ')+name);
       if(hold||!onScreen||watch.open||document.hidden){stop(v);return}
-      source(v);v.autoplay=true;
-      v.play().catch(()=>{
+      v.autoplay=true;
+      playInline(v).catch(()=>{
         if(ticket===current){hold=true;refresh()}
       })
     }
@@ -2581,7 +2608,7 @@ function setupArticleFilms(){
       button.textContent=held?'Play clips':'Pause clips';
       for(const v of day){
         if(!show||held||watch.open||document.hidden){stop(v);continue}
-        source(v);v.autoplay=true;v.play().catch(()=>{v.autoplay=false})
+        v.autoplay=true;playInline(v).catch(()=>{v.autoplay=false})
       }
     }
     button.onclick=()=>{held=!held;refresh()};
