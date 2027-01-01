@@ -1698,7 +1698,7 @@ const clipLight={'whole-step':'soft','lean':'neutral','2285':'warm','2365':'room
 {
   const tables={
     soft:['0 .25 .50 .75 .979','0 .25 .50 .75 .979','0 .25 .50 .75 .98'],
-    neutral:['0 .25 .5 .735 .942','0 .25 .5 .769 .971','0 .25 .52 .826 .986'],
+    neutral:['0 .25 .5 .726 .922','0 .25 .5 .758 .94','0 .25 .52 .81 .952'],
     warm:['.014 .256 .498 .74 .95','.014 .26 .534 .813 .968','.014 .27 .562 .889 .976'],
     room:['.018 .264 .504 .74 .95','.018 .274 .544 .813 .973','.018 .286 .586 .909 .976'],
     lamp:['0 .23 .46 .686 .932','0 .245 .493 .76 .978','0 .266 .563 .855 .974'],
@@ -2595,11 +2595,11 @@ function setupArticleFilms(){
       svg.innerHTML=i?
         '<g transform="translate(160 290)" stroke="#fdf8ec" stroke-width="4">'+
         '<path d="M-64 0H76"/><path d="M0 -6V-105" opacity=".85" stroke-dasharray="5 7" stroke-width="3"/>'+
-        '<path d="M-18 0v-18H0" stroke="#7fe5c5" stroke-width="3.4"/>'+
+        ''+
         '<g class="side-cube"><rect x="0" y="-58" width="58" height="58" rx="5" fill="#463e3a" stroke="#fff3d8"/>'+
         '<path d="M29 -56v54M2 -29h54" stroke-width="3"/><path d="M1 -53V-5Q1 -1 5 -1H54" stroke="#ffd484" stroke-width="5"/></g>'+
         '<circle r="6.3" stroke="#285c51" stroke-width="2.5" fill="#8af3d0"/></g>'+
-        '<g class="seat" stroke="#85e5c4" stroke-width="4.5"><path d="M-50 0H50"/><path d="M0 39V9m-11 12L0 9l11 12" stroke-width="5"/><circle r="4" fill="#9df5d8" stroke="none"/></g>':
+        '<g class="seat" stroke="#85e5c4" stroke-width="4.5"><path d="M-50 0H50"/><path d="M0 44V8m-10 11L0 8l10 11" stroke-width="5"/><path d="M21 0v22H0" stroke-width="3.5"/><circle r="4" fill="#9df5d8" stroke="none"/></g>':
         '<g class="up" stroke="#ffd484" stroke-width="6"><path/></g>'+
         '<g class="bam" fill="#ffd484" stroke="#402a19"><text x="0" y="0" font-family="Trebuchet MS,Arial,sans-serif" font-weight="800" text-anchor="middle" font-size="39" font-style="italic" stroke-width="5" paint-order="stroke">Bam!</text>'+
         '<path d="M38 -55l-14 -12M54 -60l-4 -16M61 -42l15 5" stroke="#ffd484" stroke-width="5" fill="none"/></g>';
@@ -2694,7 +2694,7 @@ function setupArticleFilms(){
     };
         // A schematic backstep: amplify only the tiny reverse motion, keeping
     // its sign, measured timing and contact with the zero line visible.
-    const arms=$('.joint-demo').map((box,i)=>{
+    const arms=$$('.joint-demo').map((box,i)=>{
       const ink='#393832',tone=i?'#1d886e':'#cf621b';
       box.innerHTML=`<svg viewBox="0 0 288 166" fill="none" stroke="${ink}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
         <ellipse cx="84" cy="148" rx="65" ry="4" fill="#e2dcd0" stroke="none"/>
