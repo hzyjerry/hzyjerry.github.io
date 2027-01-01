@@ -1197,6 +1197,8 @@ article .logline{border:0;padding:0 0 0 13px;border-left:2px solid #d4bd98;margi
 #climb #graph .big{font-size:14px}
 #climb #graph .minor{font-size:12px}
 #discoveries .cut .reel{isolation:isolate}
+#lean-contact .take{aspect-ratio:4/3}
+#lean-contact .touch-mark{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 1px 1.5px #18100580)}
 #shoulder-pair{--push:#bd510c;--pull:#10765e;font:500 clamp(12px,1.7vw,14px)/1.4 var(--sans);color:var(--muted)}
 .joint-show{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(4px,1vw,9px)}
 .joint-view{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;isolation:isolate;background:#38352f;--key:#ff9e56}
@@ -1349,9 +1351,9 @@ figure.article-film .film-window video{display:block}
 <h2 id="moves">New moves</h2>
 <p>These are the moves I found surprisingly clever. Claude kept tinkering with little primitives, then chaining them into bigger ones.</p>
 <h3 id="leaning">The lean</h3>
-<div class="move-pair">
-  <figure><button class="take" data-move="drop" aria-label="Lift and turn, the cube slips out of the air"></button><figcaption>Lift and drop</figcaption></figure>
-  <figure><button class="take" data-move="lean-turn" aria-label="Lean and brace, the desk takes the weight"></button><figcaption>Lean and brace</figcaption></figure>
+<div id="lean-contact" class="move-pair">
+  <figure><button class="take" data-contact="drop" aria-label="Lift and turn, the cube slips out of the air"></button><figcaption>Lift and drop</figcaption></figure>
+  <figure><button class="take" data-contact="lean-turn" aria-label="Lean and brace, the desk takes the weight"></button><figcaption>Lean and brace</figcaption></figure>
 </div>
 <p>I suggested using the desk. At first, <a href="#climb" data-replay="spot">the whole cube spun</a>. Then Claude tipped it <strong>58°</strong> onto an edge. The desk took the weight and each hand got a layer to itself.</p>
 <p>The first solve took 59:30, including six restarts. With the lean, the arms finished in 23:36, even with three stops.</p>
@@ -1400,7 +1402,7 @@ figure.article-film .film-window video{display:block}
   <svg class="joint-plot" role="img" aria-label="Measured right shoulder angle over six tenths of a second. With a harder push the motor stayed still for over half a second. With the jiggle it dipped 1.4 degrees and swung forward."></svg>
   <figcaption id="joint-note">Both clips start with the gripper tip in the ring. The curves show what the motor actually did.</figcaption>
 </figure>
-<p>On the left, the motor pushes harder. For half a second the shoulder doesn’t budge. On the right, Claude does something I love. It backs off by just <strong>1.4°</strong>, then tries again.</p>
+<p>On the left, the motor pushes harder and the shoulder doesn’t budge for half a second. On the right, Claude tells it to back off first. A <strong>1.4°</strong> dip is enough to get it moving.</p>
 <p>In three empty-arm tests, the shoulder and wrist got stuck 16 times. The jiggle got them moving again all 16 times, in 0.14 to 0.50 seconds. The hand can dip about 7 mm, so Claude only used it with an empty hand, away from the cube.</p>
 <h3 id="cameras">Camera recovery</h3>
 <p>The wire on the left wrist had already snapped. Watch the cable on the right wrist as the arm rolls the cube.</p>
@@ -2561,6 +2563,80 @@ function setupArticleFilms(){
   }
   function source(v){return prepareClip(v)}
   function stop(v){v.autoplay=false;if(!v.paused)v.pause()}
+  // Show the contact patch in the two original camera frames. One short
+  // pulse on landing, then a fixed support line only while the edge is down.
+  {
+    const pair=$('#lean-contact'),buttons=$$('#lean-contact button');
+    const clips=buttons.map((button,i)=>{
+      const v=makeMovie(button.dataset.contact,button);
+      v.setAttribute('aria-hidden','true');showRecording(v);
+      const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('viewBox','72 0 432 324');
+      svg.setAttribute('class','touch-mark');svg.setAttribute('aria-hidden','true');
+      svg.setAttribute('fill','none');svg.setAttribute('stroke-linecap','round');
+      svg.style.opacity='0';
+      svg.innerHTML=i?
+        '<g stroke="#78e7c3"><path d="M-49 0H49" stroke-width="5"/><path d="M-27 3l-5 6M-7 3l-5 6M13 3l-5 6M33 3l-5 6" stroke-width="2.6"/></g>':
+        '<g transform="translate(267 201) rotate(10)" stroke="#ffbd6a" stroke-width="4"><ellipse cx="0" cy="0" rx="24" ry="6"/><path d="M-33 -6l-11 -9M-20 -13l-4 -11M35 6l12 7"/></g>';
+      button.append(svg);
+      const shape=svg.firstElementChild,ring=shape.firstElementChild;
+      function mark(t){
+        if(i){
+          if(t<4.48||t>=10.9){svg.style.opacity='0';return}
+          const settle=Math.min(1,(t-4.48)/.62),shift=Math.max(0,Math.min(1,(t-6.9)/1.2));
+          const x=306+16*settle+12*shift,y=255+14*settle+2*shift;
+          const paint=Math.min(1,(t-4.48)/.34,(10.9-t)/.26);
+          shape.setAttribute('transform','translate('+x+' '+y+') rotate(9) scale('+(motion.matches?1:paint)+' 1)');
+          svg.style.opacity=.95*paint;
+        }else{
+          const f=(t-4.32)/.57;
+          if(f<0||f>=1){svg.style.opacity='0';return}
+          const p=motion.matches ? .58 : 1-(1-f)*(1-f);
+          ring.setAttribute('rx',23+42*p);ring.setAttribute('ry',6+10*p);
+          shape.lastElementChild.setAttribute('opacity',Math.max(0,1-f*2));
+          svg.style.opacity=Math.min(1,.32+f*7,(1-f)*1.6);
+        }
+      }
+      if(v.requestVideoFrameCallback){
+        const render=(_,info)=>{mark(info.mediaTime);v.requestVideoFrameCallback(render)};
+        v.requestVideoFrameCallback(render)
+      }else{
+        let raf=0;
+        const draw=()=>{mark(v.currentTime);if(!v.paused)raf=requestAnimationFrame(draw)};
+        v.addEventListener('playing',()=>{cancelAnimationFrame(raf);draw()});
+        v.addEventListener('pause',()=>cancelAnimationFrame(raf))
+      }
+      v.addEventListener('seeked',()=>mark(v.currentTime));
+      return v
+    });
+    let visible=false,held=motion.matches,serial=0;
+    const names=buttons.map(b=>b.getAttribute('aria-label'));
+    function refresh(){
+      const id=++serial;
+      buttons.forEach((b,i)=>{
+        b.classList.toggle('held',held);
+        b.setAttribute('aria-label',names[i]+'. '+(held?'Play':'Pause')+' both clips')
+      });
+      if(held||!visible||watch.open||document.hidden){clips.forEach(stop);return}
+      Promise.all(clips.map(source)).then(()=>{
+        if(id!==serial)return;
+        if(clips[1].ended)for(const v of clips)v.currentTime=0;
+        return Promise.all(clips.map(v=>{
+          if(v.ended)return;
+          v.autoplay=true;return playInline(v)
+        }))
+      }).catch(()=>{if(id===serial){held=true;refresh()}})
+    }
+    // Keep the shorter clip on the result until the other hand lets go.
+    clips[1].addEventListener('ended',refresh);
+    clips[1].addEventListener('timeupdate',()=>{
+      const [drop,lean]=clips;
+      if(!lean.paused&&!drop.paused&&!drop.seeking&&lean.currentTime<drop.duration&&Math.abs(lean.currentTime-drop.currentTime)>.15)drop.currentTime=lean.currentTime
+    });
+    for(const b of buttons)b.onclick=()=>{held=!held;refresh()};
+    track(pair,{enter(x){visible=x;refresh()},refresh,reduce(x){held=x;refresh()}});
+    refresh()
+  }
   // Right shoulder encoder (column 27, 4096 ticks/turn). Zero is the first
   // corrective command on each trial, with the shoulder at 978 ticks in both.
   // Trial 1882 starts at 56.3 s in its recording and 1885 at 0.3 s.
