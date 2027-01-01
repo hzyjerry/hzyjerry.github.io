@@ -1197,29 +1197,60 @@ article .logline{border:0;padding:0 0 0 13px;border-left:2px solid #d4bd98;margi
 #climb #graph .big{font-size:14px}
 #climb #graph .minor{font-size:12px}
 #discoveries .cut .reel{isolation:isolate}
-#cable-story{--gap:clamp(6px,1.2vw,10px);font:500 clamp(12px,1.7vw,14px)/1.4 var(--sans);color:var(--muted)}
+#shoulder-pair{--push:#bd510c;--pull:#10765e;font:500 clamp(12px,1.7vw,14px)/1.4 var(--sans);color:var(--muted)}
+.joint-show{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(4px,1vw,9px)}
+.joint-view{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;isolation:isolate;background:#38352f;--key:#ff9e56}
+.joint-view+.joint-view{--key:#5fe0bd}
+.joint-camera{position:absolute;display:block;width:156.863%;height:156.863%;left:-40.04%;top:-10.5%;transform-origin:62.5% 38.89%;transform:rotate(9deg);filter:grayscale(1) sepia(.11) brightness(.92) contrast(1.04)}
+.joint-view+.joint-view .joint-camera{width:211.765%;height:158.824%;left:-74.353%;top:-23.53%;transform-origin:62.5% 46.296%;transform:rotate(-10deg);filter:grayscale(1) sepia(.11) brightness(1.08) contrast(1.04)}
+#shoulder-pair video{max-height:none}
+.joint-origin{position:absolute;left:58%;top:50.5%;width:10%;aspect-ratio:1;transform:translate(-50%,-50%);border:1.7px dashed #fff;border-radius:50%;filter:drop-shadow(0 1px 1px #1b1716)}
+.joint-label{display:flex;position:absolute;bottom:0;left:0;width:100%;gap:.48em;align-items:center;color:white;text-shadow:0 1px 2px #0008;background:linear-gradient(transparent,#12100ec2);padding:14% 6% 5%;font-weight:550}
+.joint-label:before{content:"";width:.62em;height:.62em;border-radius:50%;background:var(--key)}
+.joint-meta,.joint-play{display:flex;align-items:center;justify-content:space-between}
+.joint-meta{margin-top:10px;color:var(--fg);font-weight:570}
+.joint-play{gap:.5em;font-weight:450;color:var(--muted);padding:5px 0 5px 12px}
+.joint-play svg path+path,.joint-play[data-paused] svg path:first-child{display:none}
+.joint-play[data-paused] svg path+path{display:block}
+.joint-plot{width:100%;display:block;overflow:visible}
+#shoulder-pair figcaption{margin-top:5px;font-weight:400}
+#cable-story{--gap:clamp(5px,1vw,9px);font:500 clamp(12px,1.7vw,14px)/1.4 var(--sans);color:var(--muted)}
 #cable-story button{font:inherit}
-.wire-screen,.wire-solve,.wire-board{display:block;position:relative;width:100%;overflow:hidden;aspect-ratio:4/3;background:#151515;margin:0 0 6px}
-.wire-screen{aspect-ratio:8/3;isolation:isolate}
-.wire-feed,.wire-mark,.wire-black,#cable-story video{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.wire-mark{filter:drop-shadow(0 1px 2px #412307b3)}
-.wire-black{left:50%;width:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;background:#090909;color:#f6f6f6;opacity:0;font-size:clamp(12px,2vw,16px)}
-.wire-black svg{width:15%;max-width:45px}
-.wire-screen:after{content:"";position:absolute;inset:0 0 0 50%;border-left:3px solid var(--paper);pointer-events:none}
-.wire-live,.wire-proof{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);text-align:center}
-.wire-live span:before{content:"";display:inline-block;vertical-align:.1em;width:.54em;height:.54em;border-radius:50%;background:#327f68;margin-right:.4em}
-#cable-story.offline .wire-black{opacity:1}
-#cable-story.offline .wire-live span+span:before{background:var(--orange)}
-#cable-story.offline .wire-live span+span{color:var(--accent)}
-.wire-proof{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:17px}
-.wire-board img{position:absolute;bottom:0;left:0;width:218%;max-width:none;height:auto;display:block}
-.wire-proof>div:nth-child(2) img{left:-109.85%}
+.wire-screen{display:block;position:relative;width:100%;overflow:hidden;aspect-ratio:4/3;background:#241f1c;isolation:isolate;color:#fff;container-type:inline-size}
+.wire-screen>*{pointer-events:none}
+.wire-feed,.wire-mark,.wire-solve,.wire-pip canvas,.wire-black,#cable-story video{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wire-feed{overflow:hidden;background-position:left center;background-size:200% 100%}
+.wire-feed canvas{width:100%;height:100%;position:relative;display:block}
+#cable-story .wire-feed video{max-width:none;width:200%;max-height:none}
+.wire-pip{position:absolute;top:4%;left:3%;width:31%;aspect-ratio:4/3;overflow:hidden;border:1.5px solid #fffc;border-radius:6px;box-shadow:0 2px 9px #0005;background:#111 right center/200% 100%}
+.wire-badge,.wire-hud{display:flex;align-items:center;gap:.48em;position:absolute;bottom:0;left:0;width:100%;line-height:1.15;background:linear-gradient(transparent,#0c08068c 73%,#0c0806ac);text-shadow:0 1px 2px #0007}
+.wire-badge{padding:17% 7% 6%;font-size:clamp(10px,2.28cqw,14px);font-weight:550}
+.wire-badge:before{content:"";width:.56em;height:.56em;border-radius:50%;background:#67e0b1}
+.wire-hud{padding:8% 3% 2.7%;font-size:clamp(12px,2.48cqw,15px);font-weight:500}
+.wire-control{margin-left:auto}
+.wire-control path+path,.wire-screen[data-paused] .wire-control path:first-child{display:none}
+.wire-screen[data-paused] .wire-control path+path{display:block}
+.wire-mark{filter:drop-shadow(0 1px 1px #412307b3)}
+.wire-black{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6%;background:#0b0b0b;color:#f6f6f6;opacity:0;font-size:clamp(10px,2.26cqw,14px)}
+.wire-black svg{width:22%;max-width:37px}
+.offline .wire-black{opacity:1}
+.offline .wire-pip{border-color:#f4b079}
+.wire-solve{opacity:0}
+.wire-later .wire-solve{opacity:1}
+.wire-later :is(.wire-mark,.wire-pip,.wire-feed){opacity:0}
+.wire-proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:var(--gap);border-bottom:1px solid var(--border)}
+.wire-board,.wire-still{display:block;position:relative;width:100%;overflow:hidden;aspect-ratio:1.8;background:var(--soft);margin-bottom:7px}
+.wire-board img{position:absolute;bottom:-16%;left:0;width:201.6%;max-width:none;height:auto;display:block}
+.wire-proof button:nth-child(2) img{left:-101.6%}
+.wire-still img{height:100%;object-fit:cover;object-position:center 40%}
+#cable-story .wire-proof button{border-bottom:2px solid transparent;margin-bottom:-1px;padding-bottom:7px}
+#cable-story .wire-proof button[aria-pressed=true]{color:var(--accent);border-color:var(--orange)}
+#cable-story .wire-proof button:hover{color:var(--accent)}
 #cable-story figcaption{display:flex;align-items:center;gap:12px;justify-content:space-between;text-align:left;font-weight:400}
 .wire-again{color:var(--accent);display:inline-flex;align-items:center;gap:5px;padding:6px 0;flex:none}
-#cable-story button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
-#cable-story button[data-paused]:before{content:"▶";position:absolute;top:50%;left:50%;z-index:2;transform:translate(-50%,-50%);color:white;background:#171717aa;border-radius:50%;font-size:15px;width:36px;line-height:36px;text-align:center}
-@media(prefers-reduced-motion:no-preference){.offline .wire-black{transition:opacity 95ms linear}}
-@media(max-width:480px){#cable-story figcaption{font-size:12px}.wire-proof{font-size:11.5px}}
+#cable-story button:focus-visible,#shoulder-pair button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){.offline .wire-black{transition:opacity 95ms linear}.wire-later .wire-solve{transition:opacity .16s ease-in}}
+@media(max-width:480px){#cable-story figcaption{font-size:12px}.wire-proof{font-size:11.5px}.wire-pip{width:32%;border-width:1px}}
 #climb #graph .step-name{font:530 12.5px var(--sans);cursor:pointer;fill:#484844}
 #climb #graph .step-name tspan{font-weight:650;fill:var(--accent);paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}
 #climb #graph .sel-step .step-name{font-weight:640;fill:var(--accent)}
@@ -1359,31 +1390,48 @@ figure.article-film .film-window video{display:block}
 <h2 id="hardware">Surprise moves</h2>
 <p>I expected Claude to get better at turning the cube. I didn’t expect it to work around a failing shoulder or the loss of both wrist cameras.</p>
 <h3 id="shoulder">The jiggle</h3>
-<div class="move-pair"><figure><button class="take" data-move="1882" aria-label="The shoulder stalls on its way to the cube"></button><figcaption>Shoulder stalls</figcaption></figure><figure><button class="take" data-move="shake" aria-label="The shoulder backs off and moves again"></button><figcaption>Back off and try again</figcaption></figure></div>
-<p>The right shoulder got stuck before the gripper even reached the cube. Claude tried backing off for a split second, then pushing again.</p>
+<p>Watch the tips of the grippers. This is the same right shoulder, stuck in almost exactly the same spot on two different tries.</p>
+<figure id="shoulder-pair">
+  <button class="joint-show" type="button" aria-label="Pause both shoulder recordings" aria-describedby="joint-note">
+    <span class="joint-view"><span class="joint-camera"></span><span class="joint-origin"></span><span class="joint-label">Push harder</span></span>
+    <span class="joint-view"><span class="joint-camera"></span><span class="joint-origin"></span><span class="joint-label">Jiggle</span></span>
+  </button>
+  <div class="joint-meta"><span>Shoulder rotation</span><button type="button" class="joint-play"><span>¼ speed</span><svg viewBox="0 0 18 18" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M4 2h3v14H4zm7 0h3v14h-3z"/><path d="M4 2l12 7-12 7z"/></svg></button></div>
+  <svg class="joint-plot" role="img" aria-label="Measured right shoulder angle over six tenths of a second. With a harder push the motor stayed still for over half a second. With the jiggle it dipped 1.4 degrees and swung forward."></svg>
+  <figcaption id="joint-note">Both clips start with the gripper tip in the ring. The curves show what the motor actually did.</figcaption>
+</figure>
+<p>On the left, the motor pushes harder. For half a second the shoulder doesn’t budge. On the right, Claude does something I love. It backs off by just <strong>1.4°</strong>, then tries again.</p>
 <p>In three empty-arm tests, the shoulder and wrist got stuck 16 times. The jiggle got them moving again all 16 times, in 0.14 to 0.50 seconds. The hand can dip about 7 mm, so Claude only used it with an empty hand, away from the cube.</p>
-
 <h3 id="cameras">Camera recovery</h3>
 <p>The wire on the left wrist had already snapped. Watch the cable on the right wrist as the arm rolls the cube.</p>
 <figure id="cable-story">
-  <button type="button" class="wire-screen" aria-label="Play camera replay" aria-describedby="wire-note">
-    <span class="wire-feed"></span>
-    <svg class="wire-mark" viewBox="0 0 960 360" aria-hidden="true" fill="none" stroke-linecap="round">
-      <path class="wire-lead" stroke="#ffb255" stroke-width="5" stroke-dasharray="10 10"/>
-      <circle class="wire-socket" r="24" stroke="#fff4da" stroke-width="3.5"/>
-      <g class="wire-snap" stroke="#ffaf51" stroke-width="6" transform="translate(365 171)" opacity="0">
-        <text x="-12" y="-68" fill="#fff7ea" stroke="#43200c" stroke-width="3" paint-order="stroke" font-style="italic" font-size="31" font-weight="600" text-anchor="middle">snap</text>
+  <button type="button" class="wire-screen" aria-label="Pause camera replay" aria-describedby="wire-note">
+    <span class="wire-feed"><canvas width="480" height="360"></canvas></span>
+    <span class="wire-pip">
+      <canvas width="224" height="168"></canvas>
+      <span class="wire-badge">Right wrist</span>
+      <span class="wire-black"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h11q4 0 4 4v4l11-6v20l-7-4M8 14q-2 1-2 4v13q0 4 4 4h16q3 0 4-3"/><path d="M5 5l37 37" stroke="#f49b53"/></svg>Signal lost</span>
+    </span>
+    <svg class="wire-mark" viewBox="0 0 480 360" aria-hidden="true" fill="none" stroke-linecap="round">
+      <path class="wire-lead" stroke="#ffb255" stroke-width="3" stroke-dasharray="6 7"/>
+      <circle class="wire-socket" r="20" stroke="#fff4da" stroke-width="2.5"/>
+      <g class="wire-snap" stroke="#ffaf51" stroke-width="4.5" transform="translate(365 171)" opacity="0">
+        <text x="-12" y="-59" fill="#fff7ea" stroke="#43200c" stroke-width="3" paint-order="stroke" font-style="italic" font-size="23" font-weight="600" text-anchor="middle">snap</text>
         <path d="M-34 -15l-12 -7 M-15 -33l-5 -16 M10 -34l8 -14 M30 -21l14 -8 M-4 34l-3 14"/>
         <path d="M-24 4l15 -2 M11 -2l17 -2" stroke="#fff9e9"/>
       </g>
     </svg>
-    <span class="wire-black" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h11q4 0 4 4v4l11-6v20l-7-4M8 14q-2 1-2 4v13q0 4 4 4h16q3 0 4-3"/><path d="M5 5l37 37" stroke="#f49b53"/></svg>Signal lost</span>
+    <span class="wire-solve"></span>
+    <span class="wire-hud">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-4v12l-6-4z"/></svg>
+      <span class="wire-action">Table view · Rolling the cube</span>
+      <svg class="wire-control" viewBox="0 0 18 18" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M4 2h3v14H4zm7 0h3v14h-3z"/><path d="M4 2l12 7-12 7z"/></svg>
+    </span>
   </button>
-  <div class="wire-live"><span>Table camera</span><span>Right wrist</span></div>
-  <div class="wire-proof">
-    <div><div class="wire-board"><img width="1532" height="598" alt="The lead plugged into the right camera board one lean earlier, circled in green."></div>Before the roll</div>
-    <div><div class="wire-board"><img width="1532" height="598" alt="The same socket after the roll, empty and circled in red."></div>After the roll</div>
-    <div><button class="wire-solve" type="button" aria-label="Play the later solve using only the table cameras"></button>Table-only solve</div>
+  <div class="wire-proof" role="group" aria-label="Replay from this point">
+    <button type="button"><span class="wire-board"><img width="1532" height="598" alt="Lead plugged into the camera, one lean earlier."></span>Connected</button>
+    <button type="button"><span class="wire-board"><img width="1532" height="598" alt="The same socket, now empty."></span>Pulled loose</button>
+    <button type="button"><span class="wire-still"><img alt="" width="512" height="384"></span>Table-only solve</button>
   </div>
   <figcaption><span id="wire-note">I blacked out the wrist view when the feed froze.</span><button class="wire-again" type="button"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3v4h4 M2.3 6.8A6 6 0 1 1 3 11"/></svg>Replay</button></figcaption>
 </figure>
@@ -2513,30 +2561,133 @@ function setupArticleFilms(){
   }
   function source(v){return prepareClip(v)}
   function stop(v){v.autoplay=false;if(!v.paused)v.pause()}
-  // Trial 2106 starts at 14.3 s in the source. Its last live wrist frame was at 17.87 s.
-  // Drive the illustration off the recorded frames so it also pauses on a slow connection.
+  // Right shoulder encoder (column 27, 4096 ticks/turn). Zero is the first
+  // corrective command on each trial, with the shoulder at 978 ticks in both.
+  // Trial 1882 starts at 56.3 s in its recording and 1885 at 0.3 s.
   {
-    const story=$('#cable-story'),screen=$('.wire-screen'),later=$('.wire-solve');
-    const film=makeMovie('pulled-off',$('.wire-feed')),solve=makeMovie('2285',later);
+    const screen=$('.joint-show'),button=$('.joint-play'),plot=$('.joint-plot');
+    const videos=$$('.joint-camera').map((box,i)=>{
+      const v=makeMovie(i?'shake':'1882',box);
+      v.setAttribute('aria-hidden','true');v.defaultPlaybackRate=.25;
+      showRecording(v);return v
+    });
+    const events=[59.870-56.3,5.724-.3],pre=.20;
+    const rows=[[[0,0],[20,0],[40,0],[60,0],[80,0],[101,0],[121,0],[141,0],[161,0],[181,0],[202,0],[222,0],[242,0],[263,0],[283,0],[303,0],[323,0],[345,0],[365,0],[385,0],[405,0],[425,0],[446,0],[466,0],[486,0],[506,0],[527,0],[547,0],[567,1],[587,5],[607,10],[627,16]],[[0,0],[20,0],[40,-2],[60,-9],[80,-16],[101,-14],[121,-7],[141,2],[161,10],[181,21],[202,30],[222,39],[242,46],[262,53],[282,60],[302,66],[323,72],[343,79],[363,85],[383,91],[403,97],[424,104],[444,110],[464,116],[484,122],[504,127],[524,134],[545,139],[565,145],[585,151],[605,156],[625,162]]];
+    const at=(i,ms)=>{
+      const row=rows[i],j=row.findIndex(r=>r[0]>ms),[x,y]=row[j-1],[x2,y2]=row[j];
+      return (y+(y2-y)*(ms-x)/(x2-x))*360/4096
+    };
+    let pen,elapsed=0,held=motion.matches,visible=false,loaded=false,reset=true;
+    function graph(){
+      const w=Math.max(260,Math.round(plot.getBoundingClientRect().width)),small=w<430;
+      const h=small?173:186,left=small?32:37,end=w-(small?17:20),base=h-58;
+      const X=ms=>left+(end-left)*ms/600,Y=d=>base-d*(base-12)/15;
+      const path=i=>rows[i].filter(p=>p[0]<600).map(([ms,dy],j)=>(j?' L':'M')+X(ms).toFixed(2)+' '+Y(dy*360/4096).toFixed(2)).join('')+' L'+end+' '+Y(at(i,600));
+      const lines=[0,1].map(i=>'<path d="'+path(i)+'" stroke="var(--'+(i?'pull':'push')+')" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>').join('');
+      const grid=[0,5,10,15].map(d=>'<path d="M'+left+' '+Y(d)+'H'+end+'" stroke="#e5e5e3"/><text x="'+(left-7)+'" y="'+(Y(d)+4)+'" text-anchor="end">'+d+'°</text>').join('');
+      const ticks=[0,200,400,600].map(ms=>'<text x="'+X(ms)+'" y="'+(h-4)+'" text-anchor="middle">'+(ms/1000)+' s</text>').join('');
+      const tx=X(80),ty=Y(-16*360/4096);
+      plot.setAttribute('viewBox','0 0 '+w+' '+h);
+      plot.innerHTML='<g font-size="'+(small?11.5:12.5)+'" font-weight="400" fill="#686865">'+grid+ticks+'</g>'+
+        '<defs><clipPath id="joint-drawn"><rect x="0" y="0" width="0" height="'+h+'"/></clipPath></defs>'+
+        '<g opacity=".33">'+lines+'</g><g clip-path="url(#joint-drawn)">'+lines+'</g>'+
+        '<g fill="var(--pull)" font-weight="550"><path stroke="currentColor" color="var(--pull)" d="M'+tx+' '+(ty+5)+'v10h11" fill="none"/><text x="'+(tx+16)+'" y="'+(ty+19)+'">1.4° back</text></g>'+
+        '<text x="'+X(402)+'" y="'+(base-9)+'" text-anchor="middle" fill="var(--push)" font-weight="550">Stuck</text>'+
+        '<line class="joint-now" y1="9" y2="'+(base+15)+'" stroke="#666" stroke-dasharray="2 3" opacity=".6"/>'+
+        '<circle fill="var(--push)" r="4.5" stroke="#fff" stroke-width="1.5"/><circle fill="var(--pull)" r="4.5" stroke="#fff" stroke-width="1.5"/>';
+      const clip=$('#joint-drawn rect'),now=$('.joint-now'),dots=$$('.joint-plot circle');
+      pen=ms=>{
+        const x=X(ms);
+        clip.setAttribute('width',x+1);
+        now.setAttribute('x1',x);now.setAttribute('x2',x);
+        dots.forEach((d,i)=>{d.setAttribute('cx',x);d.setAttribute('cy',Y(at(i,ms)))})
+      };
+      pen(elapsed)
+    }
+    graph();
+    if(window.ResizeObserver){
+      let width=0;
+      new ResizeObserver(([entry])=>{if(width!==entry.contentRect.width){width=entry.contentRect.width;graph()}}).observe(screen)
+    }else window.addEventListener('resize',graph);
+    let ticket=0,raf=0,again=0;
+    function halt(){cancelAnimationFrame(raf);clearTimeout(again);videos.forEach(stop)}
+    function draw(){
+      const time=videos[0].currentTime-events[0];
+      elapsed=Math.round(Math.max(0,Math.min(600,1000*time)));pen(elapsed);
+      if(time>=.6){
+        videos.forEach(stop);reset=true;
+        again=setTimeout(refresh,850);return
+      }
+      const alt=videos[1];
+      if(!alt.seeking&&Math.abs(alt.currentTime-events[1]-time)>.074)alt.currentTime=events[1]+time;
+      raf=requestAnimationFrame(draw)
+    }
+    async function ready(v){
+      await source(v);
+      if(v.readyState>=1)return;
+      v.preload='auto';
+      await new Promise((ok,fail)=>{
+        v.addEventListener('loadedmetadata',ok,{once:true});
+        v.addEventListener('error',fail,{once:true})
+      })
+    }
+    async function refresh(){
+      const id=++ticket;
+      halt();
+      const label=(held?'Play':'Pause')+' both shoulder recordings';
+      screen.setAttribute('aria-label',label);button.setAttribute('aria-label',label);
+      button.toggleAttribute('data-paused',held);
+      if(held||!visible||watch.open||document.hidden)return;
+      try{
+        if(!loaded){await Promise.all(videos.map(ready));loaded=true}
+        if(id!==ticket)return;
+        if(reset){
+          videos.forEach((v,i)=>{v.currentTime=events[i]-pre});
+          elapsed=0;pen(0);reset=false
+        }
+        await Promise.all(videos.map(v=>{v.playbackRate=.25;return v.play()}));
+        if(id===ticket)raf=requestAnimationFrame(draw)
+      }catch(e){if(id===ticket){held=true;refresh()}}
+    }
+    screen.onclick=button.onclick=()=>{held=!held;refresh()};
+    track(screen,{enter(x){visible=x;refresh()},refresh,reduce(x){held=x;refresh()}});
+    refresh()
+  }
+  // The two views in trial 2106 share one recording. Show its right half as a live inset.
+  {
+    const story=$('#cable-story'),screen=$('.wire-screen'),pip=$('.wire-pip');
+    const feed=$('.wire-feed'),film=makeMovie('pulled-off',feed),solve=makeMovie('2285',$('.wire-solve'));
+    const stage=$('.wire-feed canvas'),table=stage.getContext('2d'),wrist=$('.wire-pip canvas').getContext('2d');
+    feed.append(stage);
+    const action=$('.wire-action'),picks=$$('.wire-proof button');
+    $('.wire-still img').src=media['2285'].jpg;
+    feed.style.backgroundImage=pip.style.backgroundImage='url("'+film.poster+'")';
+    for(const v of [film,solve])v.setAttribute('aria-hidden','true');
+    showRecording(solve);
     const lead=$('.wire-lead'),socket=$('.wire-socket'),snap=$('.wire-snap');
-    const [table,wrist]=$$('.wire-live span');
     const frames=[[0,418,108,170],[1.6,425,101,164],[2.1,433,100,160],[2.6,389,109,173],[2.9,381,130,179],[3.22,369,153,186],[3.57,365,171,194]];
     const loss=3.57;
-    let phase=-1;
+    let phase=-1,which=-1,later=false,held=motion.matches,visible=false,request=0,raf=0;
+    function label(step){
+      if(step===phase)return;
+      phase=step;
+      const index=step===4?2:step?1:0;
+      if(which!==index){
+        which=index;
+        picks.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+      }
+      story.classList.toggle('offline',step>0&&step<4);
+      action.textContent=['Table view · Rolling the cube','Table view · Stopping','Table view · Backing out','Table view · Cube down','Later · Two table cameras only'][step]
+    }
     function frame(t){
-      if(t>=11.7&&!film.seeking){film.currentTime=0;return}
-      const step=t<loss?0:t<5.6?1:t<9.95?2:3;
-      if(step!==phase){
-        phase=step;
-        if(step){lead.setAttribute('opacity',0);socket.setAttribute('opacity',0)}
-        story.classList.toggle('offline',step>0);
-        table.textContent=['Table · rolling','Table · stopping','Table · backing out','Table · cube down'][step];
-        wrist.textContent=step?'Right wrist offline':'Right wrist live';
+      if(later||film.seeking||film.readyState<2)return;
+      if(t>=11.63&&!held&&visible){go(true,0);return}
+      const w=film.videoWidth/2,h=film.videoHeight;
+      if(w&&h){
+        table?.drawImage(film,0,0,w,h,0,0,480,360);
+        if(t<loss)wrist?.drawImage(film,w,0,w,h,0,0,224,168);
       }
-      if(t>loss+.9){
-        if(snap.getAttribute('opacity')!=='0')snap.setAttribute('opacity',0);
-        return
-      }
+      label(t<loss?0:t<5.8?1:t<10?2:3);
       const live=t<loss;
       lead.setAttribute('opacity',live ? .94 : 0);
       socket.setAttribute('opacity',live?1:0);
@@ -2558,30 +2709,40 @@ function setupArticleFilms(){
       const draw=(_,info)=>{frame(info.mediaTime);film.requestVideoFrameCallback(draw)};
       film.requestVideoFrameCallback(draw)
     }else{
-      let raf=0;
       const draw=()=>{frame(film.currentTime);if(!film.paused)raf=requestAnimationFrame(draw)};
       film.addEventListener('playing',()=>{cancelAnimationFrame(raf);draw()});
-      film.addEventListener('pause',()=>cancelAnimationFrame(raf));
+      film.addEventListener('pause',()=>cancelAnimationFrame(raf))
     }
-    film.addEventListener('seeked',()=>frame(film.currentTime));
-    const starts=[];
-    for(const [button,v,name] of [[screen,film,'wrist camera replay'],[later,solve,'later solve using only the two table cameras']]){
-      v.loop=true;v.setAttribute('aria-hidden','true');showRecording(v);
-      let visible=false,held=motion.matches,attempt=0;
-      function refresh(){
-        const id=++attempt;
-        button.toggleAttribute('data-paused',held);
-        button.setAttribute('aria-label',(held?'Play ':'Pause ')+name);
-        if(held||!visible||document.hidden||watch.open){stop(v);return}
-        v.autoplay=true;
-        playInline(v).catch(()=>{if(id===attempt){held=true;refresh()}})
-      }
-      button.onclick=()=>{held=!held;refresh()};
-      starts.push(()=>{if(v.readyState>=1)v.currentTime=0;held=false;refresh()});
-      track(button,{enter(x){visible=x;refresh()},refresh,reduce(x){held=x;refresh()}});
+    for(const e of ['seeked','loadeddata'])film.addEventListener(e,()=>frame(film.currentTime));
+    function refresh(){
+      const ticket=++request,v=later?solve:film;
+      screen.toggleAttribute('data-paused',held);
+      screen.setAttribute('aria-label',(held?'Play ':'Pause ')+(later?'later solve with table cameras':'wrist camera replay'));
+      if(held||!visible||watch.open||document.hidden){stop(v);return}
+      v.autoplay=true;
+      playInline(v).catch(()=>{if(ticket===request){held=true;refresh()}})
+    }
+    function go(next,at){
+      const v=next?solve:film;
+      stop(next?film:solve);
+      later=next;held=false;story.classList.toggle('wire-later',later);
+      if(v.readyState>=1)v.currentTime=at;
+      else if(at)v.addEventListener('loadedmetadata',()=>{v.currentTime=at},{once:true});
+      if(later)label(4);
       refresh()
     }
-    $('.wire-again').onclick=()=>{starts.forEach(start=>start());screen.scrollIntoView({block:'nearest',behavior:'instant'})};
+    solve.addEventListener('ended',()=>{if(later)go(false,0)});
+    film.addEventListener('ended',()=>{if(!later)go(true,0)});
+    screen.onclick=()=>{held=!held;refresh()};
+    function jump(i){
+      go(i===2,i===1?loss-.64:0);
+      screen.scrollIntoView({block:'nearest',behavior:'instant'})
+    }
+    picks.forEach((b,i)=>b.onclick=()=>jump(i));
+    $('.wire-again').onclick=()=>jump(0);
+    label(0);
+    track(screen,{enter(x){visible=x;if(x)source(solve);refresh()},refresh,reduce(x){held=x;refresh()}});
+    refresh()
   }
   for(const box of $$('.feature').filter(f=>f.querySelector('[data-film]'))){
     const slots=[...box.querySelectorAll('[data-film]')],first=slots[0],title=films[first.dataset.film][0];
