@@ -16,6 +16,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="alternate" type="application/rss+xml" title="Writing by Jerry He" href="writing/feed.xml">
     <style>
+      :root {
+        --ink: #1a1d20;
+        --body: #30343a;
+        --muted: #646b72;
+        --accent: #bd4900;
+        --accent-hover: #943900;
+        --bg: #fafbfd;
+        --venue: #646b72;
+        --tag-bg: #eff2f5;
+        --tag-fg: #4c5259;
+      }
+      section.main, section.main > section { border:0 }
+      section.main > section { padding:0 0 38px }
+      section.main > section:last-child { padding-bottom:0 }
+      .main h1 { border:0; padding-bottom:0; margin:0 0 12px }
+      .main a.theme-link { border-bottom:0 }
+      ul.pubs li { padding-top:7px; padding-bottom:10px; border:0 }
+      ul.pubs .venue { top:9px }
+      ul.projects li { padding:6px 0 10px; border:0 }
+      @media print, screen and (max-width:960px) {
+        section.main { padding:14px 0 }
+        section.main > section { padding-bottom:30px }
+      }
       .site-links { display:flex; align-items:center; gap:24px; float:right; width:700px; padding:4px 0 29px; font-size:14px; line-height:1.6 }
       .site-links a { color:var(--body); border:0 }
       .site-links a[aria-current],.site-links a:hover { color:var(--ink); text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:6px }
@@ -24,8 +47,14 @@
       .main .writing-title { display:flex; align-items:baseline; justify-content:space-between; gap:16px }
       .writing-title a { color:var(--body); font-size:13px; font-weight:400 }
       .main .recent-post { display:flex; align-items:baseline; gap:14px; margin-top:12px }
-      .recent-post a { font-size:16px; font-weight:550; color:var(--ink) }
-      .recent-post time { font-size:13px; flex:none; color:#606971; font-variant-numeric:tabular-nums }
+      .recent-post a { font-size:16px; font-weight:400; line-height:1.5; color:var(--body); border:0 }
+      .recent-post .post-end { white-space:nowrap }
+      .recent-post .post-new { display:inline-block; margin-inline-start:4px; padding:3px 8px; border-radius:999px; background:#c74e00; color:#fff; font-size:12px; line-height:1.2; font-weight:600; vertical-align:0.12em }
+      .recent-post a:is(:hover,:focus-visible) { color:#a34608; text-decoration:underline; text-underline-offset:3px }
+      @media (max-width:540px) {
+        .main .recent-post { flex-direction:column; align-items:flex-start }
+      }
+      .recent-post time { font-size:13px; flex:none; color:var(--muted); font-variant-numeric:tabular-nums }
       .main .recent-post a:hover,.writing-title a:hover { color:#a34608 }
       .main :is(#publications,#projects) { scroll-margin-top:24px }
       @media screen and (min-width:961px) and (max-width:1100px) {
@@ -118,7 +147,7 @@
         <!-- writing:start -->
         <section>
           <h1 class="writing-title">Writing <a href="writing/">All posts →</a></h1>
-          <p class="recent-post"><time datetime="2026-12-27">Dec 27, 2026</time><a href="writing/robotics-at-home/">Doing Robotics at Home, a 2026 Dec Update</a></p>
+          <p class="recent-post"><time datetime="2026-12-27">Dec 27, 2026</time><a href="writing/robotics-at-home/">Doing Robotics at Home, a 2026 <span class="post-end">Dec Update <span class="post-new">New</span></span></a></p>
         </section>
         <!-- writing:end -->
         <section>
